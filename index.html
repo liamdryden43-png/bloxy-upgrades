@@ -699,7 +699,7 @@ function chance(){const s=stake().v;const T=tv();if(!T||s<=0||s>=T)return 0;retu
 function upd(){$("bal").textContent=fmt(S.gems);drawW();drawTgl();drawRing();drawCuc();drawInv();const s=stake();$("stk").textContent="Stake: "+fmt(s.v);drawStl();const c=chance();
  $("pct").textContent=c?c.toFixed(2)+"%":"–";$("tgtn").textContent=(tl().length+(gt()>0?1:0))?((tl().length+(gt()>0?1:0))>1?(tl().length+(gt()>0?1:0))+" things":(tl()[0]?tl()[0].n.replace("Gargantuan ","Garg "):fmt(gt())+" gems")):"pick a target";
  $("bU").classList.toggle("pri",mode=="under");$("bO").classList.toggle("pri",mode=="over");
- const w=c*3.6,g="#25c26e",r="#d9455a";if(mode=="under")off=0;else if(mode=="over")off=360-w;if(c)window.LC=c;const lc=window.LC||0,lw=lc*3.6,lo=mode=="over"?360-lw:0;$("wheel").style.background=c?`conic-gradient(from ${off}deg,${g} 0 ${w}deg,${r} ${w}deg 360deg)`:lc?`conic-gradient(from ${lo}deg,${g} 0 ${lw}deg,${r} ${lw}deg 360deg)`:"#1f2a48";$("wheel").style.opacity=c||!lc?"":".4";
+ const w=c*3.6,g="#25c26e",r="#d9455a";if(c){if(mode=="under")off=0;else if(mode=="over")off=360-w;window.LC=c;window.LO=off}const lc=window.LC||0,lw=lc*3.6,lo=window.LO||0;$("wheel").style.background=c?`conic-gradient(from ${off}deg,${g} 0 ${w}deg,${r} ${w}deg 360deg)`:lc?`conic-gradient(from ${lo}deg,${g} 0 ${lw}deg,${r} ${lw}deg 360deg)`:"#1f2a48";$("wheel").style.opacity=c||!lc?"":".4";
  $("go").disabled=busy||!c;save()}
 function fit(T,s){const L=live().sort((a,b)=>b.v-a.v),sum=x=>x.reduce((t,p)=>t+p.v,0);let left=T,set=[];for(const p of L)if(p.v<=left){set.push(p);left-=p.v}
  const up=L.filter(p=>p.v>s).sort((a,b)=>Math.abs(a.v-T)-Math.abs(b.v-T))[0];
