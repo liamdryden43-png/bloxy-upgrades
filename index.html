@@ -627,10 +627,10 @@ let P=S.pool||BASE,UID=null,PL=[],LIB=S.lib||[],lfFor=null,PERK=false,PK=new Set
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>n>=1e12?(n/1e12).toFixed(2)+"T":n>=1e9?(n/1e9).toFixed(2)+"B":n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e3?(n/1e3).toFixed(1)+"K":Math.round(n)+"";
-const pool=()=>{if(typeof STRM=="function"&&STRM()){const m=new Map();P.concat(LIB).forEach(p=>{if(p&&p.n&&(p.v||0)>0&&/Gargantuan|Titanic|Huge/.test(p.n)&&!m.has(p.n))m.set(p.n,Object.assign({},p,{id:p.id||"s:"+p.n,stock:99}))});return[...m.values()]}return pool0()};const pool0=()=>P.concat(Object.keys(LOST).filter(n=>LOST[n]>0&&!P.some(p=>p.n==n)).map(n=>({id:"l:"+n,n,e:LD[n].e||"🐾",v:LD[n].v,img:LD[n].img||"",stock:0})));
+const pool=()=>P.concat(Object.keys(LOST).filter(n=>LOST[n]>0&&!P.some(p=>p.n==n)).map(n=>({id:"l:"+n,n,e:LD[n].e||"🐾",v:LD[n].v,img:LD[n].img||"",stock:0})));
 const find=n=>pool().find(p=>p.n==n)||LIB.find(p=>p.n==n)||(S.cu&&S.cu[n])||{n,e:"❔",v:0};
-const rem=p=>(typeof STRM=="function"&&STRM())?99:(p.stock==null?1:p.stock)-(TK[p.id]||0)+(LOST[p.n]||0);
-const gt=()=>Math.min(pv($("gt").value),Math.max((typeof STRM=="function"&&STRM())?1e13:HG,0));
+const rem=p=>(p.stock==null?1:p.stock)-(TK[p.id]||0)+(LOST[p.n]||0);
+const gt=()=>Math.min(pv($("gt").value),Math.max(HG,0));
 async function addLost(n,q){const p=find(n),d={n,e:p.e,v:p.v,img:p.img||""};if(DB){try{for(let i=0;i<q;i++)await DB.collection("lostpets").doc(Date.now()+"-"+i+Math.random().toString(36).slice(2,5)).set(d)}catch(e){}}else{LOST[n]=(LOST[n]||0)+q;LD[n]=d}}
 async function addGem(a){if(!a)return true;if(DB){try{await DB.collection("gemlog").doc(Date.now()+Math.random().toString(36).slice(2,6)).set({amt:a});return true}catch(e){say("Could not change the pool gems: "+((e&&e.message)||"server error")+". Refresh and try again.");return false}}else{HG+=a;S.hg=HG;return true}}
 const ic=(p,z=44)=>p.img?`<img src="${esc(p.img)}" alt="" style="width:${z}px;height:${z}px;object-fit:cover;flex:none;border-radius:10px;image-rendering:auto">`:`<span style="display:inline-flex;width:${z}px;height:${z}px;align-items:center;justify-content:center;border-radius:10px;background:#1f2a48;font-size:20px;font-weight:800">${esc((p.n.replace("Gargantuan ","")[0]||"?").toUpperCase())}</span>`;
@@ -713,16 +713,16 @@ function qm(m){qSet(stake().v*m,"x"+m)}
 function qc(c){qSet(stake().v*95/c,c+"%")}
 async function take(p){if(DB){try{await DB.collection("taken").doc(p.id+"-"+Date.now()+Math.random().toString(36).slice(2,6)).set({pid:p.id,by:S.name})}catch(e){}}else{S.taken[p.id]=(S.taken[p.id]||0)+1;TK=S.taken}}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function roll(){if(busy)return;const N=Math.min(Math.max(Math.floor(+$("npl").value)||1,1),10);if(!chance())return;busy=true;window.RF=Object.assign({},stake());const R=$("res");R.textContent="";R.className="res";let wins=0,played=0;const D=typeof STRM=="function"&&STRM();
+async function roll(){if(busy)return;const N=Math.min(Math.max(Math.floor(+$("npl").value)||1,1),10);if(!chance())return;busy=true;window.RF=Object.assign({},stake());const R=$("res");R.textContent="";R.className="res";let wins=0,played=0;
  for(let i=0;i<N;i++){const c=chance();if(!c)break;const t=tl(),tqm=new Map(tgts),s=stake(),gv=gt(),sp=[...selPets],nm=p=>p.n.replace("Gargantuan ","Garg ")+((tqm.get(p.id)||1)>1?" x"+tqm.get(p.id):"");
   if(s.g>S.gems||sp.some(([n,q])=>(S.inv[n]||0)<q)){R.textContent=played?`Stopped after ${played}: not enough left to stake.`:"You don't have enough for that stake.";break}
   const r=Math.random()*100,ang=r*3.6,win=(((ang-off)%360)+360)%360<c*3.6,fast=N>1;
-  if(!D){S.gems-=s.g;selPets.forEach((q,n)=>{S.inv[n]-=q})}
+  S.gems-=s.g;selPets.forEach((q,n)=>{S.inv[n]-=q});
   $("ptr").style.transitionDuration=fast?"1s":"";rot+=360*(fast?2:5)+((ang)-(rot%360)+360)%360;$("ptr").style.transform=`rotate(${rot}deg)`;upd();$("go").disabled=true;
   await sleep(fast?1150:3300);played++;S.xp+=win?35:10;S.wag=(S.wag||0)+s.v;const w0=S.won;
-  if(win){wins++;for(const p of t){const q=Math.max(1,Math.min(tqm.get(p.id)||1,rem(p)));if(!D){for(let k=0;k<q;k++)await take(p);S.cu=S.cu||{};S.cu[p.n]={n:p.n,e:p.e||"",v:p.v||0,img:p.img&&p.img.length<4000?p.img:""};S.inv[p.n]=(S.inv[p.n]||0)+q;S.won+=p.v*q}tgts.delete(p.id)}if(gv&&!D){S.gems+=gv;S.won+=gv;await addGem(-gv)}
-   R.textContent=(fast?`Play ${played}/${N}: `:"")+"You won "+t.map(nm).concat(gv?[fmt(gv)+" gems"]:[]).join(", ")+"!";if(D)R.textContent+=" (Streamer demo: nothing is taken or given.)";R.className="res w"}
-  else{R.textContent=(fast?`Play ${played}/${N}: `:"")+"Not this time. Rolled "+r.toFixed(2)+". "+(D?"(Streamer demo: nothing is lost.)":"You lost your stake.");R.className="res l"}
+  if(win){wins++;for(const p of t){const q=Math.max(1,Math.min(tqm.get(p.id)||1,rem(p)));for(let k=0;k<q;k++)await take(p);S.cu=S.cu||{};S.cu[p.n]={n:p.n,e:p.e||"",v:p.v||0,img:p.img&&p.img.length<4000?p.img:""};S.inv[p.n]=(S.inv[p.n]||0)+q;S.won+=p.v*q;tgts.delete(p.id)}if(gv){S.gems+=gv;S.won+=gv;await addGem(-gv)}
+   R.textContent=(fast?`Play ${played}/${N}: `:"")+"You won "+t.map(nm).concat(gv?[fmt(gv)+" gems"]:[]).join(", ")+"!";R.className="res w"}
+  else{R.textContent=(fast?`Play ${played}/${N}: `:"")+"Not this time. Rolled "+r.toFixed(2)+". You lost your stake.";R.className="res l"}
   const wv=S.won-w0;S.pl=(S.pl||0)+1;if(win)S.wn=(S.wn||0)+1;S.net=(S.net||0)+wv-s.v;if(wv>(S.big||0))S.big=wv;S.hist.unshift({win,pn:wv,stake:s.v,t:t.map(nm).concat(gv?[fmt(gv)+" gems"]:[]).join(", "),c});S.hist=S.hist.slice(0,30);redraw()}
  if(played>1||(played&&played<N)){R.textContent=`Played ${played}: ${wins} win${wins==1?"":"s"}, ${played-wins} loss${played-wins==1?"":"es"}.`+(played<N?" Stopped early: nothing left to aim for or stake.":"");R.className="res"}
  $("ptr").style.transitionDuration="";window.RF=null;selPets.clear();$("gin").value="";$("gt").value="";busy=false;save();redraw()}
