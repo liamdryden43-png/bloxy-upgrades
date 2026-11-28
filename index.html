@@ -686,7 +686,7 @@ let tto;const say=m=>{["st","lm"].forEach(i=>{const e=$(i);if(e)e.textContent=m}
 function ask(b,m,f){if(b.dataset.a){delete b.dataset.a;f()}else{b.dataset.a=1;const t=b.textContent;b.textContent=m;setTimeout(()=>{if(b.isConnected){delete b.dataset.a;b.textContent=t}},4000)}}
 let poolFail=false,saving=0;
 async function savePool(){S.pool=P;save();if(DB){saving++;try{await Promise.race([DB.doc("pool/main").set({pets:P}),new Promise((_,j)=>setTimeout(()=>j({message:"the save timed out"}),8000))]);poolFail=false;return true}catch(e){poolFail=true;say("Could not save the pool for everyone: "+(e&&(e.code||e.message)||"unknown error")+". It is kept on this browser.");return false}finally{saving--}}return true}
-function stake(){let g=Math.min(pv($("gin").value),S.gems);let v=g;selPets.forEach((q,n)=>{v+=find(n).v*q});return{g,v}}
+function stake(){if(window.RF)return window.RF;let g=Math.min(pv($("gin").value),S.gems);let v=g;selPets.forEach((q,n)=>{v+=find(n).v*q});return{g,v}}
 function drawInv(){const h=Object.entries(S.inv).filter(([n,c])=>c>0&&find(n).v>0).map(([n,c])=>{const p=find(n);return `<div class="it ${selPets.has(n)?"sel":""}" data-n="${esc(n)}" onclick="togP(this.dataset.n)"><div class="e">${ic(p)}</div><b>${esc(n.replace("Gargantuan ","Garg "))}</b><small>${selPets.get(n)?"in "+selPets.get(n)+"/":"x"}${c} · ${fmt(p.v)}</small></div>`}).join("");$("inv").innerHTML=h||'<div class="note">No pets yet. Win one to see it here.</div>'}
 function rmP(n){selPets.delete(n);upd()}
 function drawStl(){const e=$("stl");if(!e)return;const g=stake().g;e.innerHTML=(g>0?`<div class="ar"><span>💎</span><span class="n">${fmt(g)} Gems</span></div>`:"")+[...selPets].map(([n,q])=>{const p=find(n);return `<div class="ar"><span>${ic(p,36)}</span><span class="n">${esc(n.replace("Gargantuan ","Garg "))} <small class="tag">x${q} · ${fmt((p.v||0)*q)}</small></span><button class="btn" data-n="${esc(n)}" onclick="rmP(this.dataset.n)" title="Remove">✕</button></div>`}).join("")}
@@ -713,7 +713,7 @@ function qm(m){qSet(stake().v*m,"x"+m)}
 function qc(c){qSet(stake().v*95/c,c+"%")}
 async function take(p){if(DB){try{await DB.collection("taken").doc(p.id+"-"+Date.now()+Math.random().toString(36).slice(2,6)).set({pid:p.id,by:S.name})}catch(e){}}else{S.taken[p.id]=(S.taken[p.id]||0)+1;TK=S.taken}}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function roll(){if(busy)return;const N=Math.min(Math.max(Math.floor(+$("npl").value)||1,1),10);if(!chance())return;busy=true;const R=$("res");R.textContent="";R.className="res";let wins=0,played=0;
+async function roll(){if(busy)return;const N=Math.min(Math.max(Math.floor(+$("npl").value)||1,1),10);if(!chance())return;busy=true;window.RF=Object.assign({},stake());const R=$("res");R.textContent="";R.className="res";let wins=0,played=0;
  for(let i=0;i<N;i++){const c=chance();if(!c)break;const t=tl(),tqm=new Map(tgts),s=stake(),gv=gt(),sp=[...selPets],nm=p=>p.n.replace("Gargantuan ","Garg ")+((tqm.get(p.id)||1)>1?" x"+tqm.get(p.id):"");
   if(s.g>S.gems||sp.some(([n,q])=>(S.inv[n]||0)<q)){R.textContent=played?`Stopped after ${played}: not enough left to stake.`:"You don't have enough for that stake.";break}
   const r=Math.random()*100,ang=r*3.6,win=(((ang-off)%360)+360)%360<c*3.6,fast=N>1;
@@ -725,7 +725,7 @@ async function roll(){if(busy)return;const N=Math.min(Math.max(Math.floor(+$("np
   else{R.textContent=(fast?`Play ${played}/${N}: `:"")+"Not this time. Rolled "+r.toFixed(2)+". You lost your stake.";R.className="res l"}
   const wv=S.won-w0;S.pl=(S.pl||0)+1;if(win)S.wn=(S.wn||0)+1;S.net=(S.net||0)+wv-s.v;if(wv>(S.big||0))S.big=wv;S.hist.unshift({win,pn:wv,stake:s.v,t:t.map(nm).concat(gv?[fmt(gv)+" gems"]:[]).join(", "),c});S.hist=S.hist.slice(0,30);redraw()}
  if(played>1||(played&&played<N)){R.textContent=`Played ${played}: ${wins} win${wins==1?"":"s"}, ${played-wins} loss${played-wins==1?"":"es"}.`+(played<N?" Stopped early: nothing left to aim for or stake.":"");R.className="res"}
- $("ptr").style.transitionDuration="";selPets.clear();$("gin").value="";$("gt").value="";busy=false;save();redraw()}
+ $("ptr").style.transitionDuration="";window.RF=null;selPets.clear();$("gin").value="";$("gt").value="";busy=false;save();redraw()}
 function drawTgl(){const L=tl(),g=gt(),E=$("tgl");
  if(!L.length&&!(g>0)){E.innerHTML='<div style="text-align:center;padding:50px 10px"><div style="font-size:34px;color:var(--mut)">▣</div><b>Aim for a pet or gems</b><div class="note" style="margin:6px 0 12px">Tap to browse what\'s actually in the upgrader right now.</div><button class="btn" onclick="toPool()">Browse the pool</button></div>';return}
  const it=(x,img,n,v)=>`<div style="position:relative;min-width:0;text-align:center">${x}<div class="tg">${img}</div><div class="tn">${n}</div><div class="tv">${v}</div></div>`;
