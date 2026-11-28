@@ -720,12 +720,12 @@ async function roll(){if(busy)return;const N=Math.min(Math.max(Math.floor(+$("np
   S.gems-=s.g;selPets.forEach((q,n)=>{S.inv[n]-=q});
   $("ptr").style.transitionDuration=fast?"1s":"";rot+=360*(fast?2:5)+((ang)-(rot%360)+360)%360;$("ptr").style.transform=`rotate(${rot}deg)`;upd();$("go").disabled=true;
   await sleep(fast?1150:3300);played++;S.xp+=win?35:10;S.wag=(S.wag||0)+s.v;const w0=S.won;
-  if(win){wins++;for(const p of t){const q=Math.max(1,Math.min(tqm.get(p.id)||1,rem(p)));for(let k=0;k<q;k++)await take(p);S.inv[p.n]=(S.inv[p.n]||0)+q;S.won+=p.v*q;tgts.delete(p.id)}if(gv){S.gems+=gv;S.won+=gv;await addGem(-gv)}
+  if(win){wins++;for(const p of t){const q=Math.max(1,Math.min(tqm.get(p.id)||1,rem(p)));for(let k=0;k<q;k++)await take(p);S.cu=S.cu||{};S.cu[p.n]={n:p.n,e:p.e||"",v:p.v||0,img:p.img&&p.img.length<4000?p.img:""};S.inv[p.n]=(S.inv[p.n]||0)+q;S.won+=p.v*q;tgts.delete(p.id)}if(gv){S.gems+=gv;S.won+=gv;await addGem(-gv)}
    R.textContent=(fast?`Play ${played}/${N}: `:"")+"You won "+t.map(nm).concat(gv?[fmt(gv)+" gems"]:[]).join(", ")+"!";R.className="res w"}
   else{R.textContent=(fast?`Play ${played}/${N}: `:"")+"Not this time. Rolled "+r.toFixed(2)+". You lost your stake.";R.className="res l"}
   const wv=S.won-w0;S.pl=(S.pl||0)+1;if(win)S.wn=(S.wn||0)+1;S.net=(S.net||0)+wv-s.v;if(wv>(S.big||0))S.big=wv;S.hist.unshift({win,pn:wv,stake:s.v,t:t.map(nm).concat(gv?[fmt(gv)+" gems"]:[]).join(", "),c});S.hist=S.hist.slice(0,30);redraw()}
  if(played>1||(played&&played<N)){R.textContent=`Played ${played}: ${wins} win${wins==1?"":"s"}, ${played-wins} loss${played-wins==1?"":"es"}.`+(played<N?" Stopped early: nothing left to aim for or stake.":"");R.className="res"}
- $("ptr").style.transitionDuration="";selPets.clear();$("gin").value="";$("gt").value="";busy=false;redraw()}
+ $("ptr").style.transitionDuration="";selPets.clear();$("gin").value="";$("gt").value="";busy=false;save();redraw()}
 function drawTgl(){const L=tl(),g=gt(),E=$("tgl");
  if(!L.length&&!(g>0)){E.innerHTML='<div style="text-align:center;padding:50px 10px"><div style="font-size:34px;color:var(--mut)">▣</div><b>Aim for a pet or gems</b><div class="note" style="margin:6px 0 12px">Tap to browse what\'s actually in the upgrader right now.</div><button class="btn" onclick="toPool()">Browse the pool</button></div>';return}
  const it=(x,img,n,v)=>`<div style="position:relative;min-width:0;text-align:center">${x}<div class="tg">${img}</div><div class="tn">${n}</div><div class="tv">${v}</div></div>`;
