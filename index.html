@@ -1222,7 +1222,7 @@ let cdWait=false,cdMd="rooms";
 function cdMode(m){cdMd=cdMd==m?"rooms":m;cdDraw()}
 function cdRow(d){const open=d.st=="open",done=d.st=="done",S3=cdSeats(d),N=cdNeed(d),mine=S3.some(s=>s.u==UID);
 const dots=cols=>cols.map((c,i)=>`<i style="right:${i*11-2}px;background:${CDC[c]}"></i>`).join("");
-const avp=s=>{if(!s)return"";if(String(s.u||"").startsWith("bot"))return `<span class="pav" style="width:46px;height:46px;font-size:24px">🤖</span>`;const a=String(s.a||"");return `<span style="position:absolute;inset:0">${pavH(a.startsWith("rbx:")?a.slice(4):"",s.n,46)}</span>`};
+const avp=s=>{if(!s)return"";if(String(s.u||"").startsWith("bot"))return `<span class="pav" style="width:46px;height:46px;font-size:24px">🤖</span>`;const a=String(s.a||"");return `<span style="position:absolute;inset:0;cursor:pointer" title="View profile" data-pu="${esc(String(s.u||""))}" onpointerdown="event.stopPropagation();event.preventDefault();pcOpen(this.dataset.pu,-1)">${pavH(a.startsWith("rbx:")?a.slice(4):"",s.n,46)}</span>`};
 const av=s=>`<div class="av" style="overflow:visible">${avp(s)}${s?dots(s.c):""}</div>`;
 const A=Array.from({length:N},(_,i)=>av(S3[i])).join('<b style="color:var(--mut)">VS</b>');
 const pl=d.hp.slice().sort((x,y)=>y.v-x.v),cnt=d.hp.reduce((a,x)=>a+x.q,0),sh=pl.slice(0,5);
