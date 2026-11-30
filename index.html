@@ -682,6 +682,7 @@ const ic=(p,z=44)=>p.img?`<img src="${esc(p.img)}" alt="" style="width:${z}px;he
 const rec=(win,st,pay,t)=>{st=Math.floor(+st||0);pay=Math.floor(+pay||0);S.pl=(S.pl||0)+1;if(win)S.wn=(S.wn||0)+1;S.net=(S.net||0)+pay-st;if(pay-st>(S.big||0))S.big=pay-st;S.hist=S.hist||[];S.hist.unshift({win:!!win,pn:pay,stake:st,t:t,c:0});S.hist=S.hist.slice(0,30)};
 const addWag=x=>{x=Math.floor(+x||0);if(x>0){S.wag=(S.wag||0)+x;S.wl=(S.wl||[]).concat([[Date.now(),x]]).filter(a=>Date.now()-a[0]<864e5).slice(-800);try{drawRing()}catch(e){}}};
 const LVT=n=>10e9*n*(n+1),lvW=w=>{w=+w||0;let n=Math.max(0,Math.floor((Math.sqrt(1+4*w/10e9)-1)/2));while(LVT(n+1)<=w)n++;while(n>0&&LVT(n)>w)n--;return n},lvl=()=>lvW(S.wag);
+(()=>{const t0=Date.now(),iv=setInterval(()=>{if(typeof RST!=="undefined"&&RST&&UID&&Date.now()-t0>9000){clearInterval(iv);S.applied=S.applied||{};if(!S.applied.stres1){S.applied.stres1=1;S.wag=0;S.net=0;S.big=0;S.pl=0;S.wn=0;S.wl=[];save();try{drawRing()}catch(e){}try{redraw()}catch(e){}}}},1000)})();
 const lvT0=setInterval(()=>{if(typeof RST!=="undefined"&&RST&&UID){clearInterval(lvT0);S.applied=S.applied||{};if(!S.applied.lvreset1){S.applied.lvreset1=1;S.wag=0;S.xp=0;save();try{drawRing()}catch(e){}}}},1000);
 async function init(){
  if(!S.inv2){S.inv2=1;S.inv={};save()}
@@ -712,7 +713,7 @@ async function init(){
   DB.collection("locks").onSnapshot(q=>{LK=new Set(q.docs.map(d=>d.id));lkChk();drawGift();if(OWN)drawPl0()},()=>{});
   DB.collection("links").onSnapshot(q=>linksSync(q.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>{});
   DB.collection("cdice").onSnapshot(q=>cdSync(q.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>{});
-  DB.collection("players").onSnapshot(q=>{PL=q.docs.map(d=>Object.assign({id:d.id},d.data())).filter(p=>p.rid||p.rbx);drawPl();try{tipSync(q.docs)}catch(e){}},()=>{});
+  DB.collection("players").onSnapshot(q=>{PL=q.docs.map(d=>Object.assign({id:d.id},d.data())).filter(p=>p.rid||p.rbx);drawPl();try{if(OWN&&!window.__sw){window.__sw=1;q.docs.forEach(d=>{const x=d.data();let st=null;try{st=JSON.parse(x.st||"null")}catch(e){}if(d.id!=UID&&!x.sr&&st&&(+st.wag||+st.net||+st.big||+st.pl))DB.doc("players/"+d.id).update({st:JSON.stringify({wag:0,net:0,big:0,pl:0,wn:0}),sr:1}).catch(()=>{})})}}catch(e){}try{tipSync(q.docs)}catch(e){}},()=>{});
   if(UID){DB.doc("perks/"+UID).onSnapshot(s=>{PERK=!!(s.exists&&s.data().stream);applyStream()},()=>{});DB.collection("tips").where("to","==",UID).onSnapshot(q=>{S.ta=S.ta||{};let c=0;q.docs.forEach(d=>{if(S.ta[d.id])return;const x=d.data();if(x.to!=UID)return;S.ta[d.id]=1;S.gems+=+x.amt||0;c=1;say((x.fn||"Someone")+" tipped you "+fmt(+x.amt||0)+" gems!")});if(c)upd()},()=>{})}
   if(OWN)DB.collection("perks").onSnapshot(q=>{PK=new Set(q.docs.map(d=>d.id));drawSm();drawPl0()},()=>{});
   DB.collection("lostpets").onSnapshot(q=>{LOST={};LD={};q.docs.forEach(d=>{const x=d.data();LOST[x.n]=(LOST[x.n]||0)+1;LD[x.n]=x});redraw()},()=>{});
