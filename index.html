@@ -27,7 +27,7 @@ input,select{background:#0c1328;color:var(--text);border:1px solid var(--line);b
 .res{min-height:24px;font-weight:700;text-align:center}.res.w{color:var(--win)}.res.l{color:var(--lose)}
 table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
 .note{color:var(--mut);font-size:12px;margin-top:8px}
-@media(prefers-reduced-motion:reduce){.ptr{transition:none}}.wheel{margin-top:0;border:0;width:250px;height:250px;clip-path:path('M45 89L52 4L92 43A88 88 0 0 1 158 43L198 4L205 89A88 88 0 1 1 45 89Z')}.wheel .in{inset:66px}.ptr::after{top:44px}
+@media(prefers-reduced-motion:reduce){.ptr{transition:none}}.wheelbox{position:relative}.wheel{margin-top:0;border:0;width:300px;height:300px;clip-path:path('M54 107L62 5L110 52A106 106 0 0 1 190 52L238 5L246 107A106 106 0 1 1 54 107Z')}.wheel .in{inset:79px}.ptr::after{display:none}
 .msgs{height:340px;overflow:auto;background:#0c1328;border-radius:8px;padding:10px;margin-bottom:8px}.msgs p{margin:0 0 6px}.lv{background:var(--acc);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;margin-right:4px}.ar{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.ar input{width:90px}.ar span.n{flex:1}.hero{font-size:30px;font-weight:800;margin:8px 0}#wp{position:fixed;inset:0;background:rgba(5,8,18,.7);z-index:50;display:flex;align-items:center;justify-content:center}#wp.hide{display:none}
 #app{display:grid;grid-template-columns:200px minmax(0,1fr) 310px;min-height:calc(100vh - 62px)}#nav{flex-direction:column;flex-wrap:nowrap;align-content:flex-start;border-right:1px solid var(--line);padding:14px}#nav button{text-align:left}#cc{border-left:1px solid var(--line);padding:14px}main{max-width:none;margin:0;width:100%}.msgs{height:480px}@media(max-width:1000px){#app{grid-template-columns:1fr}#nav{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}#cc{border-left:0}}
 .av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}.bar{height:8px;background:#0c1328;border-radius:6px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--acc)}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:14px}.card{background:#0c1328;border:1px solid var(--line);border-radius:10px;padding:10px}.card b{display:block;font-size:20px}
@@ -1571,4 +1571,18 @@ function build(){
 if(document.readyState!="loading")build();else document.addEventListener("DOMContentLoaded",build);
 })();
 </script>
-</body></html>
+<script>(function(){try{
+var w=document.getElementById("wheel"),p=document.getElementById("ptr");if(!w||!p||document.getElementById("ptr2"))return;
+var C=150,pts=[];function P(a,r){a=a*Math.PI/180;return[C+r*Math.sin(a),C-r*Math.cos(a)]}
+function arc(a0,a1){for(var i=0;i<=40;i++)pts.push(P(a0+(a1-a0)*i/40,106))}
+pts.push([54,107],[62,5],[110,52]);arc(-22,22);pts.push([238,5],[246,107]);arc(66,294);
+var R=[];for(var d=0;d<360;d++){var a=d*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a),best=0;
+for(var i=0;i<pts.length;i++){var A=pts[i],B=pts[(i+1)%pts.length],ex=B[0]-A[0],ey=B[1]-A[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;
+var t=((A[0]-C)*ey-(A[1]-C)*ex)/den,u=((A[0]-C)*dy-(A[1]-C)*dx)/den;if(t>0&&u>=0&&u<=1&&t>best)best=t}R.push(best||106)}
+var tri=document.createElement("div");tri.id="ptr2";
+tri.style.cssText="position:absolute;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:22px solid #fff;transform-origin:50% 100%;pointer-events:none;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))";
+w.parentNode.appendChild(tri);
+function tick(){if(w.offsetParent){var m=getComputedStyle(p).transform,a=0;if(m&&m!=="none"){var v=m.match(/matrix\(([^)]+)\)/);if(v){var q=v[1].split(",").map(Number);a=Math.atan2(q[1],q[0])*180/Math.PI}}
+a=((a%360)+360)%360;var i=Math.floor(a)%360,f=a-Math.floor(a),r=R[i]*(1-f)+R[(i+1)%360]*f,s=a*Math.PI/180;
+tri.style.left=(w.offsetLeft+C+r*Math.sin(s)-10)+"px";tri.style.top=(w.offsetTop+C-r*Math.cos(s)-22)+"px";tri.style.transform="rotate("+a+"deg)"}
+requestAnimationFrame(tick)}tick()}catch(e){}})();</script></body></html>
