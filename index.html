@@ -1578,7 +1578,7 @@ function arc(a0,a1){for(var i=0;i<=40;i++)pts.push(P(a0+(a1-a0)*i/40,106))}
 pts.push([54,107],[62,5],[110,52]);arc(-22,22);pts.push([238,5],[246,107]);arc(66,294);
 var R=[];for(var d=0;d<360;d++){var a=d*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a),best=0;
 for(var i=0;i<pts.length;i++){var A=pts[i],B=pts[(i+1)%pts.length],ex=B[0]-A[0],ey=B[1]-A[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;
-var t=((A[0]-C)*ey-(A[1]-C)*ex)/den,u=((A[0]-C)*dy-(A[1]-C)*dx)/den;if(t>0&&u>=0&&u<=1&&t>best)best=t}R.push(best||106)}
+var t=((A[0]-C)*ey-(A[1]-C)*ex)/den,u=((A[0]-C)*dy-(A[1]-C)*dx)/den;if(t>0&&u>=0&&u<=1&&t>best)best=t}R.push(best||106)}var D=[],S=[],k;for(var i=0;i<360;i++){var m=0;for(k=-9;k<=9;k++){m=Math.max(m,R[(i+k+360)%360])}D.push(m)}for(var i=0;i<360;i++){var s=0,ws=0;for(k=-21;k<=21;k++){var g=Math.exp(-k*k/98);s+=g*D[(i+k+360)%360];ws+=g}S.push(s/ws+3)}R=S;
 var tri=document.createElement("div");tri.id="ptr2";
 tri.style.cssText="position:absolute;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:22px solid #fff;transform-origin:50% 100%;pointer-events:none;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))";
 w.parentNode.appendChild(tri);
