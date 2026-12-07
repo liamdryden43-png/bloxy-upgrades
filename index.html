@@ -680,8 +680,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>n>=1e12?(n/1e12).toFixed(2)+"T":n>=1e9?(n/1e9).toFixed(2)+"B":n>=1e6?(n/1e6).toFixed(2)+"M":n>=1e3?(n/1e3).toFixed(1)+"K":Math.round(n)+"";
 const pool=()=>P.concat(Object.keys(LOST).filter(n=>LOST[n]>0&&!P.some(p=>p.n==n)).map(n=>({id:"l:"+n,n,e:LD[n].e||"🐾",v:LD[n].v,img:LD[n].img||"",stock:0})));
-const fbN=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,""),fbFind=n=>{try{const all=pool().concat(LIB,Object.values(S.cu||{})).filter(Boolean),k=fbN(n);let x=all.find(p=>fbN(p.n)==k);if(x)return x;const V=["rainbow","golden","shiny"],b=String(n).trim().split(/\s+/).filter(w=>!V.includes(w.toLowerCase())).join(" ");if(b&&b!=n){for(const pre of ["","Huge ","Titanic ","Gargantuan "]){x=all.find(p=>fbN(p.n)==fbN(pre+b));if(x)return Object.assign({},x,{n})}}}catch(e){}return null};
-const find=n=>pool().find(p=>p.n==n)||LIB.find(p=>p.n==n)||(S.cu&&S.cu[n])||fbFind(n)||{n,e:"❔",v:0};
+const fbN=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,""),fbFind=n=>{try{const all=pool().concat(LIB,Object.values(S.cu||{}).filter(x=>x&&x.v>0)).filter(Boolean),k=fbN(n);let x=all.find(p=>fbN(p.n)==k);if(x)return x;const V=["rainbow","golden","shiny"],b=String(n).trim().split(/\s+/).filter(w=>!V.includes(w.toLowerCase())).join(" ");if(b&&b!=n){for(const pre of ["","Huge ","Titanic ","Gargantuan "]){x=all.find(p=>fbN(p.n)==fbN(pre+b));if(x)return Object.assign({},x,{n})}}}catch(e){}return null};
+const find=n=>pool().find(p=>p.n==n)||LIB.find(p=>p.n==n)||(S.cu&&S.cu[n]&&S.cu[n].v>0?S.cu[n]:null)||fbFind(n)||(S.cu&&S.cu[n])||{n,e:"❔",v:0};
 const EDGE=8;const rem=p=>(p.stock==null?1:p.stock)-(TK[p.id]||0)+(LOST[p.n]||0);
 const gt=()=>Math.min(pv($("gt").value),Math.max(HG,0));
 async function addLost(n,q){const p=find(n),d={n,e:p.e,v:p.v,img:p.img||""};if(DB){try{for(let i=0;i<q;i++)await DB.collection("lostpets").doc(Date.now()+"-"+i+Math.random().toString(36).slice(2,5)).set(d)}catch(e){}}else{LOST[n]=(LOST[n]||0)+q;LD[n]=d}}
