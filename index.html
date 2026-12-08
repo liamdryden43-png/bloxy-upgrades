@@ -401,13 +401,21 @@ body:not(.chfold) #cc .lcm{flex:1 1 auto!important;height:auto!important;min-hei
 <section id="p-mt" class="hide"><div class="panel" style="text-align:center;padding:40px 20px"><div style="font-size:54px">🔧</div><h2 style="margin:10px 0 6px"><span id="mtn">This game</span> is under maintenance</h2><div class="note">We are fixing it. Please check back soon. Your gems and pets are safe.</div></div></section>
 <section id="p-lb" class="hide"><div class="panel"><h2>🏆 Leaderboard</h2><div class="note">Top players by total gems wagered.</div><div id="lbl"></div></div></section>
 <section id="p-gw" class="hide"><div class="panel"><h2>🎁 Giveaways</h2><div class="note">Anyone can host one. Put in gems and pets from your inventory, pick what players need to join, and a random entrant wins it all when the timer ends.</div>
-<div class="cfrow" id="gwf" style="margin:12px 0"><b>Host a giveaway</b><div class="note" style="margin:4px 0 8px">What you put in leaves your inventory straight away. You get it back if nobody joins.</div>
-<div class="row" style="flex-wrap:wrap"><input id="gwg" placeholder="Gems (like 5k)" style="flex:1 1 130px"><select id="gwps" style="flex:2 1 180px"></select><input id="gwpq" value="1" style="width:60px" title="How many"><button class="btn" onclick="gwAddPet()">Add pet</button></div>
-<div id="gwpk" class="row" style="flex-wrap:wrap;margin-top:8px"></div>
-<div class="note" style="margin:12px 0 4px"><b>To join</b> (leave 0 for no rule)</div>
-<div class="row" style="flex-wrap:wrap"><span class="note" style="margin:0">Level</span><input id="gwlv" value="0" style="width:70px"><span class="note" style="margin:0">Wagered</span><input id="gwwa" value="0" style="width:90px"><select id="gwwh"><option value="h">in the last hour</option><option value="d">in the last day</option></select></div>
-<div class="row" style="flex-wrap:wrap;margin-top:6px"><span class="note" style="margin:0">Deposited</span><input id="gwda" value="0" style="width:90px"><select id="gwdh"><option value="h">in the last hour</option><option value="d">in the last day</option></select><span class="note" style="margin:0">Ends in</span><select id="gwdu"><option value="10">10 minutes</option><option value="60" selected>1 hour</option><option value="360">6 hours</option><option value="1440">24 hours</option><option value="4320">3 days</option></select></div>
-<div class="row" style="margin-top:10px"><button class="btn pri" onclick="gwHost()">Host giveaway</button></div></div>
+<div class="cfrow" id="gwf" style="margin:12px 0"><b style="font-size:17px">Host a giveaway</b><div class="note" style="margin:4px 0 0">What you put in leaves your inventory straight away. You can't cancel it. Only the owner can cancel or refund.</div>
+<div style="margin-top:16px"><b>1. What are you giving away?</b>
+<div class="note" style="margin:8px 0 4px">Gems (optional)</div><input id="gwg" placeholder="Example: 5k" style="width:100%">
+<div class="note" style="margin:10px 0 4px">Pets (optional) - pick one, set how many, press Add</div>
+<div class="row" style="flex-wrap:wrap;gap:8px"><select id="gwps" style="flex:1 1 220px"></select><input id="gwpq" value="1" style="width:70px" title="How many"><button class="btn" onclick="gwAddPet()">Add pet</button></div>
+<div id="gwpk" class="row" style="flex-wrap:wrap;margin-top:8px"></div></div>
+<div style="margin-top:18px"><b>2. Who can join?</b> <span class="note" style="margin:0">Leave empty for everyone.</span>
+<div class="row" style="flex-wrap:wrap;gap:10px;margin-top:8px">
+<div style="flex:1 1 170px"><div class="note" style="margin:0 0 4px">Must have wagered today</div><input id="gwwa" placeholder="Example: 1b" style="width:100%"></div>
+<div style="flex:1 1 170px"><div class="note" style="margin:0 0 4px">Must have deposited today</div><input id="gwda" placeholder="Example: 500m" style="width:100%"></div>
+<div style="flex:1 1 120px"><div class="note" style="margin:0 0 4px">Minimum level</div><input id="gwlv" placeholder="Example: 5" style="width:100%"></div></div>
+<input type="hidden" id="gwwh" value="d"><input type="hidden" id="gwdh" value="d"></div>
+<div style="margin-top:18px"><b>3. How long does it run?</b>
+<div style="margin-top:8px"><select id="gwdu" style="width:100%"><option value="10">10 minutes</option><option value="60" selected>1 hour</option><option value="360">6 hours</option><option value="1440">24 hours</option><option value="4320">3 days</option></select></div></div>
+<div class="row" style="margin-top:16px"><button class="btn pri" onclick="gwHost()" style="width:100%">Host giveaway</button></div></div>
 <div id="gwl"></div></div></section>
 <section id="p-egg" class="hide"><div class="panel"><h2>Egg Hatch</h2><div class="note">Balance: <b id="eb"></b> gems</div><div id="etr" class="etr"></div>
 <div class="egst"><div id="egv" class="egv"></div><div id="egrl" class="egrl"></div><div id="egr" class="egr"></div></div>
