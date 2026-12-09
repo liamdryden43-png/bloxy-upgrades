@@ -922,7 +922,7 @@ function bkAdd(){const n=$("bkn").value.trim(),q=Math.max(1,Math.floor(+$("bkq")
 function bkDel(n){delete BK.items[n];bkDraw()}
 function bkWd(n,v){const q=Math.max(0,Math.min(S.inv[n]||0,Math.floor(+v||0)));if(q)BK.items[n]=q;else delete BK.items[n]}
 function bkBox(){const b=BK.bot;
-  return b?`<div class="botb">Join this bot in <b>Pet Simulator 99</b>:<br><b>${esc(b)}</b> · <a class="btn pri" href="roblox://experiences/start?placeId=8737899170&amp;userId=9369582556" style="display:inline-block;padding:6px 18px;text-decoration:none;margin-left:6px">Join</a><div class="note">${BK.t=="dep"?"Trade it the pets or gems you want to deposit, then press the button below so the owner can confirm and credit you.":"Press the button below. The owner sends your items to you in-game when you join the bot."}</div></div>`
+  return b?`<div class="botb">Join this bot in <b>Pet Simulator 99</b>:<br><b>${esc(b)}</b> · <a class="btn pri" href="roblox://experiences/start?placeId=8737899170&amp;userId=12152211613" style="display:inline-block;padding:6px 18px;text-decoration:none;margin-left:6px">Join</a><div class="note">${BK.t=="dep"?"Trade it the pets or gems you want to deposit, then press the button below so the owner can confirm and credit you.":"Press the button below. The owner sends your items to you in-game when you join the bot."}</div></div>`
    :`<div class="botb">The bot is not set up yet. Ask the owner for the bot name.</div>`}
 function bkDraw(){const m=$("bkm");if(!m)return;const dep=BK.t=="dep",T=dep?"Deposit":"Withdraw",mine=BK.all.filter(r=>r.uid==UID&&r.type==BK.t&&!(r.st=="done"&&Date.now()-(r.dt||r.t||0)>6e5)).slice(0,5);
   let body="";
