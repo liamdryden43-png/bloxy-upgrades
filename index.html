@@ -747,7 +747,7 @@ async function init(){
  try{save()}catch(e){}
  if(ok)try{DB.doc("players/"+UID).onSnapshot(d=>{try{if(!d||!d.exists||!RST)return;const x=d.data();if(!x||x.dev===DEV)return;if(busy||(typeof M!=="undefined"&&M&&M.on)||(typeof T!=="undefined"&&T&&T.on))return;if((+x.wt||0)<=(S.wt||0))return;S.wt=+x.wt;S.sv=+x.wt;S.dirty=0;S.gems=+x.gems||0;try{S.inv=JSON.parse(x.inv||"{}")}catch(e){}S.xp=+x.xp||0;try{const ap=JSON.parse(x.ap||"null");if(ap)Object.assign(S.applied,ap)}catch(e){}try{localStorage.setItem("pu2",JSON.stringify(S))}catch(e){}upd();redraw()}catch(e){}},()=>{})}catch(e){}}}catch(e){}}
  if(DB){try{
-  DB.doc("pool/main").onSnapshot(s=>{if(poolFail||saving)return;if(s.exists){P=(s.data().pets||[]).filter(p=>p&&p.n);S.pool=P}else if(OWN){P=S.pool||[];if(P.length)savePool()}else P=BASE;redraw()},()=>{});
+  DB.doc("pool/main").onSnapshot(s=>{window.__poolOk=1;if(poolFail||saving)return;if(s.exists){P=(s.data().pets||[]).filter(p=>p&&p.n);S.pool=P}else if(OWN){P=S.pool||[];if(P.length)savePool()}else P=BASE;redraw()},()=>{});
   DB.collection("taken").onSnapshot(q=>{TK={};q.docs.forEach(d=>{const k=d.data().pid;TK[k]=(TK[k]||0)+1});redraw()},()=>{});
   if(UID)DB.collection("takes").where("uid","==",UID).onSnapshot(q=>{let c=0;q.docs.forEach(d=>{if(S.applied[d.id])return;const x=d.data();S.applied[d.id]=1;c=1;if(x.rs)rsApply();if(x.pet)S.inv[x.pet]=Math.max((S.inv[x.pet]||0)-(+x.q||1),0);if(x.gems)S.gems=Math.max(S.gems-x.gems,0)});if(c)upd()},()=>{});
   bkInit();
@@ -809,7 +809,7 @@ function qm(m){qSet(stake().v*m,"x"+m)}
 function qc(c){qSet(stake().v*95/c,c+"%")}
 async function take(p){if(DB){try{await DB.collection("taken").doc(p.id+"-"+Date.now()+Math.random().toString(36).slice(2,6)).set({pid:p.id,by:S.name})}catch(e){}}else{S.taken[p.id]=(S.taken[p.id]||0)+1;TK=S.taken}}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function roll(){if(busy)return;const N=Math.min(Math.max(Math.floor(+$("npl").value)||1,1),10);if(!chance())return;busy=true;window.RF=Object.assign({},stake());const R=$("res");R.textContent="";R.className="res";let wins=0,played=0;
+async function roll(){if(busy)return;if(DB&&!window.__poolOk){say("Still loading, try again in a second");return}const N=Math.min(Math.max(Math.floor(+$("npl").value)||1,1),10);if(!chance())return;busy=true;window.RF=Object.assign({},stake());const R=$("res");R.textContent="";R.className="res";let wins=0,played=0;
  for(let i=0;i<N;i++){const c=chance();if(!c)break;const t=tl(),tqm=new Map(tgts),s=stake(),gv=gt(),sp=[...selPets],nm=p=>p.n.replace("Gargantuan ","Garg ")+((tqm.get(p.id)||1)>1?" x"+tqm.get(p.id):"");
   if(s.g>S.gems||sp.some(([n,q])=>(S.inv[n]||0)<q)){R.textContent=played?`Stopped after ${played}: not enough left to stake.`:"You don't have enough for that stake.";break}
   const r=Math.random()*100,ang=r*3.6,win=(((ang-off)%360)+360)%360<c*3.6,fast=N>1;
