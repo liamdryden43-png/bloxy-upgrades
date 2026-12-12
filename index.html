@@ -1392,7 +1392,7 @@ $("cdst").innerHTML=`<span><b style="color:var(--text)">${op.length}</b> Active 
 ["h","t","w"].forEach(k=>{const b=$("cdb-"+k);if(b)b.classList.toggle("pri",k=="w"?cdWait:(k=="h"&&cdMd=="hist")||(k=="t"&&cdMd=="top"))});
 const so=$("cdso").value,srt=so=="lo"?(a,b)=>a.hv-b.hv:so=="new"?(a,b)=>b.t-a.t:(a,b)=>b.hv-a.hv;let L,empty="No games yet. Press Create to post one.";
 if(cdMd=="hist"){L=dn.filter(d=>now-d.t<3e5).sort((a,b)=>b.t-a.t).slice(0,30);empty="No finished games in the last 5 minutes."}
-else if(cdMd=="top"){L=dn.filter(d=>d.t>=(window.__cdTopT||0)).sort((a,b)=>cdPot(b)-cdPot(a)).slice(0,15);empty="No finished games yet."}
+else if(cdMd=="top"){L=dn.filter(d=>d.t>=(window.__cdTopT||0)).sort((a,b)=>cdPot(b)-cdPot(a)).slice(0,5);empty="No finished games yet."}
 else L=op.concat(cdWait?[]:dn.filter(d=>now-d.t<6e4)).sort(srt);
 e.innerHTML=L.map(cdRow).join("")||'<div class="note" style="text-align:center;padding:20px">'+empty+'</div>';if(CDM&&CDM.mode=="view")cdRender()}
 function cdOpen(m,id){CDM={mode:m,id};CDS={c:[],p:{},g:0,gt:"",m:"1v1",ft:1,q:"",so:"hi",cat:"all",rules:false,lk:lkNew()};$("cdm").classList.remove("hide");cdRender()}
