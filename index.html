@@ -554,7 +554,7 @@ const SB_URL=(window.SB_CONFIG||{}).url||"PASTE", SB_KEY=(window.SB_CONFIG||{}).
   }
   function tick(){
     clearTimeout(timer);
-    const hidden=document.hidden,ms=hidden?60000:(fast>Date.now()?1500:5000);
+    const hidden=document.hidden,ms=hidden?60000:(fast>Date.now()?1500:10000);
     timer=setTimeout(async()=>{await pull();tick()},ms);
   }
   let started=false;
