@@ -1,0 +1,103 @@
+(function(){
+if(window.__RB)return;window.__RB=1;
+const tok=()=>{try{return localStorage.getItem("bu_tok")||""}catch(e){return""}};
+const call=async(p,b)=>{try{const r=await fetch(window.__SB.url.replace(/\/+$/,"")+"/e/"+p,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok()},body:JSON.stringify(b||{})});const j=await r.json().catch(()=>({}));if(!j||typeof j!=="object")return{ok:false,error:"Server problem, try again."};if(r.status===401)return{ok:false,error:"Please log in again."};return j}catch(e){return{ok:false,error:"Network problem, try again."}}};
+window.__rbcall=call;
+let HOLD=0;const hold=ms=>{HOLD=Math.max(HOLD,Date.now()+ms)};
+const apply=r=>{if(!r||typeof r.gems!=="number")return;S.gems=r.gems;S.inv=r.inv||{};S.xp=+r.xp||0;if(r.st){S.wag=+r.st.wag||0;S.net=+r.st.net||0;S.big=+r.st.big||0;S.pl=+r.st.pl||0;S.wn=+r.st.wn||0}if(Array.isArray(r.hs))S.hist=r.hs;try{save()}catch(e){}try{upd()}catch(e){}try{bal()}catch(e){}};
+const applyDoc=x=>{if(!x)return;S.gems=Math.max(0,Math.floor(+x.gems||0));try{S.inv=JSON.parse(x.inv||"{}")||{}}catch(e){}S.xp=+x.xp||0;try{const st=JSON.parse(x.st||"null");if(st){S.wag=+st.wag||0;S.net=+st.net||0;S.big=+st.big||0;S.pl=+st.pl||0;S.wn=+st.wn||0}}catch(e){}try{const hs=JSON.parse(x.hs||"null");if(Array.isArray(hs))S.hist=hs}catch(e){}try{S.wl=JSON.parse(x.wl||"[]")||[]}catch(e){}try{localStorage.setItem("pu2",JSON.stringify(S))}catch(e){}try{upd()}catch(e){}try{bal()}catch(e){}};
+let PEND=null;
+const inGame=()=>{try{return busy||UB||EGB||(M&&M.on&&M.busy)||Date.now()<HOLD}catch(e){return false}};
+setInterval(()=>{if(PEND&&!inGame()){const x=PEND;PEND=null;applyDoc(x)}},700);
+const PROT=["gems","inv","xp","st","hs","tp"];
+let installed=false;
+function install(){if(installed)return;if(typeof DB==="undefined"||!DB||typeof UID==="undefined"||!UID)return;installed=true;
+try{const od=DB.doc;DB.doc=function(path){const r=od.apply(DB,arguments);try{if(path==="players/"+UID){const fix=d=>{if(d&&typeof d==="object"){const bad=PROT.filter(k=>d[k]!==undefined);if(bad.length&&typeof d.gems==="number"&&d.gems>(S.gems||0)*1.02+5000)call("flag",{f:bad});const o=Object.assign({},d);PROT.forEach(k=>delete o[k]);return o}return d};const os=r.set,ou=r.update;if(os)r.set=function(d){return os.call(r,fix(d))};if(ou)r.update=function(d){return ou.call(r,fix(d))}}}catch(e){}return r}}catch(e){}
+try{DB.doc("players/"+UID).onSnapshot(d=>{try{if(!d||!d.exists)return;const x=d.data();if(!x)return;if(inGame()){PEND=x;return}applyDoc(x)}catch(e){}},()=>{})}catch(e){}
+}
+setInterval(install,500);
+/* ---- Upgrader ---- */
+window.roll=async function(){if(busy)return;if(DB&&!window.__poolOk){say("Still loading, try again in a second");return}const N=Math.min(Math.max(Math.floor(+$("npl").value)||1,1),10);if(!chance())return;busy=true;window.RF=Object.assign({},stake());const R=$("res");R.textContent="";R.className="res";let wins=0,played=0;
+for(let i=0;i<N;i++){const c=chance();if(!c)break;const t=tl(),tqm=new Map(tgts),s=stake(),gv=gt(),sp=[...selPets],nm=p=>p.n.replace("Gargantuan ","Garg ")+((tqm.get(p.id)||1)>1?" x"+tqm.get(p.id):"");
+if(s.g>S.gems||sp.some(([n,q])=>(S.inv[n]||0)<q)){R.textContent=played?`Stopped after ${played}: not enough left to stake.`:"You don't have enough for that stake.";break}
+const res=await call("up",{g:Math.floor(s.g),pets:Object.fromEntries(sp),gt:Math.floor(gv),tg:t.map(p=>[p.id,Math.max(1,Math.min(tqm.get(p.id)||1,rem(p)))]),off});
+if(!res.ok){R.textContent=res.error||"Could not play, try again.";R.className="res l";break}
+const win=!!res.win,ang=res.r*3.6,fast=N>1;S.gems-=s.g;selPets.forEach((q,n)=>{S.inv[n]-=q});
+$("ptr").style.transitionDuration=fast?"1s":"";rot+=360*(fast?2:5)+((ang)-(rot%360)+360)%360;$("ptr").style.transform=`rotate(${rot}deg)`;upd();$("go").disabled=true;
+await sleep(fast?1150:3300);played++;
+if(win){wins++;for(const p of t){S.cu=S.cu||{};S.cu[p.n]={n:p.n,e:p.e||"",v:p.v||0,img:p.img&&p.img.length<4000?p.img:""};tgts.delete(p.id)}
+R.textContent=(fast?`Play ${played}/${N}: `:"")+"You won "+t.map(nm).concat(res.wg?[fmt(res.wg)+" gems"]:[]).join(", ")+"!";R.className="res w"}
+else{R.textContent=(fast?`Play ${played}/${N}: `:"")+"Not this time. Rolled "+res.r.toFixed(2)+". You lost your stake.";R.className="res l"}
+apply(res);redraw()}
+if(played>1||(played&&played<N)){R.textContent=`Played ${played}: ${wins} win${wins==1?"":"s"}, ${played-wins} loss${played-wins==1?"":"es"}.`+(played<N?" Stopped early.":"");R.className="res"}
+$("ptr").style.transitionDuration="";window.RF=null;selPets.clear();$("gin").value="";$("gt").value="";busy=false;redraw()};
+/* ---- Wheel ---- */
+window.uGo=async function(){if(UB)return;const g=Math.floor(pv($("ubet").value))||0,pvl=uVal();if(!(g>0)&&!(pvl>0)){say("Enter gems or add a pet.");return}if(g>S.gems){say("Not enough gems.");return}for(const [n,q] of Object.entries(UP))if((S.inv[n]||0)<q){say("You no longer have those pets.");return}uDraw();const tot=g+pvl,m=UM;UB=true;
+const res=await call("wheel",{g,pets:Object.assign({},UP),m,off:UO});if(!res.ok){UB=false;say(res.error||"Could not play, try again.");return}
+S.gems-=g;for(const [n,q] of Object.entries(UP))S.inv[n]-=q;UP={};bal();uPets();uDraw();$("ures").textContent="";$("ures").className="res";UR=Math.ceil(UR/360)*360+1440+res.r*360;$("uptr").style.transform="rotate("+UR+"deg)";
+setTimeout(()=>{apply(res);$("ures").textContent=res.win?"You won "+fmt(res.w)+" gems (x"+m.toFixed(2)+")!":"You lost your stake worth "+fmt(tot)+".";$("ures").className="res "+(res.win?"w":"l");UB=false},3300)};
+/* ---- Mines ---- */
+window.mStart=async function(){if(M&&M.on)return;const b=bet("mbet");if(!b)return;const m=+$("mn").value;const res=await call("mines",{a:"start",bet:b,m});if(!res.ok){say(res.error||"Could not start.");return}apply(res);M={on:1,b,m,mines:new Set(),rev:new Set()};$("mgo").classList.add("hide");$("mco").classList.remove("hide");mDraw();avDraw();avSet(avHome())};
+window.mPick=async function(i){if(!M||!M.on||M.busy||M.rev.has(i))return;M.busy=true;const P=call("mines",{a:"pick",i});await avJump(avPos(i));const res=await P;if(!res.ok){M.busy=false;say(res.error||"Something went wrong.");return}
+if(res.boom){M.on=0;M.rev.add(i);M.mines=new Set(res.mines);boom(i);const a=$("mav");a.animate([{transform:"rotate(0) translate(0,0) scale(1)",opacity:1},{transform:"rotate(540deg) translate(0,-130px) scale(.5)",opacity:0}],{duration:800,easing:"ease-out",fill:"forwards"});setTimeout(()=>{a.style.display="none";apply(res);mEnd("Boom. You lost "+fmt(M.b)+" gems.")},650)}
+else if(res.cashed){M.rev.add(i);M.on=0;M.mines=new Set(res.mines);apply(res);avCheer();mEnd("Cashed out "+fmt(res.w)+" gems (x"+res.x.toFixed(2)+").")}
+else{M.rev.add(i);mDraw();avCheer()}M.busy=false};
+window.mCash=async function(){if(!M||!M.on||M.busy)return;M.busy=true;const res=await call("mines",{a:"cash"});M.busy=false;if(!res.ok){say(res.error||"Could not cash out.");return}M.on=0;M.mines=new Set(res.mines);apply(res);avCheer();mEnd("Cashed out "+fmt(res.w)+" gems (x"+res.x.toFixed(2)+").")};
+/* ---- Towers ---- */
+window.tStart=async function(){if(T&&T.on)return;const b=bet("tbet");if(!b)return;const d=TMD[TM];const res=await call("tower",{a:"start",bet:b,k:TM});if(!res.ok){say(res.error||"Could not start.");return}apply(res);T={on:1,k:TM,cols:d.c,b,row:0,bombs:Array.from({length:8},()=>new Set()),pick:[]};$("tgo").classList.add("hide");$("tco").classList.remove("hide");tModes();tDraw()};
+window.tPick=async function(c){if(!T||!T.on||T.busy)return;T.busy=true;const res=await call("tower",{a:"pick",c});T.busy=false;if(!res.ok){say(res.error||"Something went wrong.");return}T.pick[T.row]=c;
+if(res.boom){T.bombs=res.bombs.map(a=>new Set(a));T.on=0;apply(res);tEnd("Bomb. You lost "+fmt(T.b)+" gems.",1)}
+else if(res.cashed){T.row++;T.bombs=res.bombs.map(a=>new Set(a));T.on=0;apply(res);tEnd("Cashed out "+fmt(res.w)+" gems (x"+res.x.toFixed(2)+").",0)}
+else{T.row++;tDraw()}};
+window.tCash=async function(){if(!T||!T.on||T.busy)return;T.busy=true;const res=await call("tower",{a:"cash"});T.busy=false;if(!res.ok){say(res.error||"Could not cash out.");return}T.on=0;T.bombs=res.bombs.map(a=>new Set(a));apply(res);tEnd("Cashed out "+fmt(res.w)+" gems (x"+res.x.toFixed(2)+").",0)};
+/* ---- Egg hatch ---- */
+window.eggHatch=async function(n){if(EGB)return;const e=EGGS[EGI],ec=eggPrice(e),R=$("egr"),RL2=$("egrl");if(S.gems<ec){R.innerHTML='<div class="note">Not enough gems.</div>';return}EGB=true;drawEgg();
+const res=await call("egg",{k:e.k,n});if(!res.ok){EGB=false;drawEgg();R.innerHTML='<div class="note">'+esc(res.error||"Could not hatch.")+"</div>";return}
+const local=eggOdds(e,{}).map(x=>x.p),picks=res.picks.map(x=>Object.assign({},local.find(p=>p.id==x.id)||{id:x.id,n:x.n,e:"🐾",img:""},{v:x.v})),m=picks.length,cost=res.cost,short=res.short?"Only "+m+" egg"+(m>1?"s":"")+" could open (gems or stock ran out).":"";
+S.gems-=cost;bal();$("eb").textContent=fmt(S.gems);R.innerHTML="";RL2.innerHTML="";
+const v=$("egv");v.className="egv e"+m;v.innerHTML=Array(m).fill(eggSvg(e.a,e.b)).join("");v.classList.add("shk");eggSnd("shake");await sleep(1500);
+eggSnd("crack");v.classList.remove("shk");v.classList.add("pop");await sleep(450);v.className="egv";v.innerHTML="";
+const od=eggOdds(e,{}),fill=od.length?od.map(x=>x.p):picks;RL2.innerHTML=picks.map(()=>'<div class="reel"></div>').join("");const boxes=[...RL2.children];
+await Promise.all(picks.map((pk,i)=>eggReel(boxes[i],fill,pk,ec,i==0)));
+let best=0;const cards=[];for(const pick of picks){S.won=(S.won||0)+pick.v;const x=pick.v/ec;best=Math.max(best,x);const rc=eggRc(pick,ec),lab=x>=3?"JACKPOT!":x>=1.2?"Great hatch!":x>=.6?"Nice!":"Hatched";cards.push(`<div class="egcard" style="--rc:${rc}">${ic(pick,picks.length>1?84:120)}<b>${esc(eggFmt(pick))}</b><small style="color:${rc}">${lab} · +💎 ${fmt(pick.v)} gems</small></div>`);EGH.unshift({p:pick,e:e.n})}
+EGH=EGH.slice(0,8);apply(res);eggSnd("win",best>=1.2?1:0);R.innerHTML=(short?'<div class="note" style="width:100%;flex-basis:100%">'+short+"</div>":"")+cards.join("");redraw();EGB=false;$("egv").innerHTML=eggSvg(e.a,e.b);drawEgg()};
+/* ---- Coin Flip ---- */
+window.cfNew=async function(){if(!CFM||CFM.mode!="host"||!alock("cfn",2500))return;if(!DB||!UID){say("Needs the live connection. Try reloading.");return}const g=Math.floor(CFS?CFS.g:0)||0,pp=cfPick(),b=g+cfPV(pp);if(!(b>0)){say("Enter gems or add a pet.");return}const p={},em={};Object.entries(pp).forEach(([n,x])=>{p[n]=x.q;em[n]=x.e});
+const r=await call("cf",{a:"host",g,p,em,s:CF,ha:avU(),lk:lkOut(CFS.lk).lk||null});if(!r.ok){say(r.error||"Could not create the flip.");return}apply(r);CFP={};CFS.p={};CFS.g=0;CFS.gt="";try{cfPDraw()}catch(e){}cfHostX()};
+window.cfCancel=async function(id){const d=FL.find(x=>x.id==id);if(!d||d.st!="open"||d.u!=UID||!alock("fc"+id,4000))return;const r=await call("cf",{a:"cancel",id});if(r.ok){apply(r);say("Flip cancelled. Bet returned.")}else if(r.error&&!/gone/.test(r.error))say(r.error)};
+window.cfJoin=async function(id,jg0,jp0){const d=FL.find(x=>x.id==id);if(!d||d.st!="open"||d.u==UID||!DB||FBUSY["j"+id])return;{const lm=lkCheck(d.lk,jg0==null?d.b:jg0,jp0||{});if(lm){say(lm);lkWarn(lm);return}}FBUSY["j"+id]=1;setTimeout(()=>{delete FBUSY["j"+id]},4000);
+const p={},em={};Object.entries(jp0||{}).forEach(([n,x])=>{p[n]=x.q;em[n]=x.e});const r=await call("cf",{a:"join",id,g:jg0==null?undefined:jg0,p,em,ha:avU()});if(!r.ok){say(r.error||"Could not join.");return}hold(9500);setTimeout(()=>{apply(r)},9500)};
+window.cfBot=async function(id,auto){const d=FL.find(x=>x.id==id);if(!d||d.st!="open"||(d.u!=UID&&!(auto&&OWN))||FBUSY[id])return;FBUSY[id]=1;setTimeout(()=>{delete FBUSY[id]},4000);if(!auto)botMsg("Adding bot…");const r=await call("cf",{a:"bot",id});if(!r.ok){if(!auto)botMsg(r.error||"Could not add the bot.");return}hold(9500);setTimeout(()=>{apply(r)},9500)};
+window.cfApply=function(){};
+/* ---- Color Dice ---- */
+window.cdPost=async function(){if(!DB||!UID){say("Needs the live connection. Try reloading.");return}if(!alock("cdp",2500))return;if(!CDS.c.length){say("Pick 1 or 2 colors.");return}const g=CDS.g||0,hv=cdTotal();if(!(hv>0)){say("Add pets or gems to your wager.");return}const em={};Object.keys(CDS.p).forEach(n=>{em[n]=find(n).e||"🐾"});
+const r=await call("cd",{a:"host",c:CDS.c,g,p:CDS.p,em,m:CDS.m,ft:CDS.ft||1,rv:S.drev=="slow"?"slow":"fast",ha:avU(),lk:lkOut(CDS.lk).lk||null});if(!r.ok){say(r.error||"Could not post the game.");return}apply(r);cdClose();say("Game posted.")};
+window.cdCancel=async function(id){const d=CDL.find(x=>x.id==id);if(!d||d.st!="open"||d.u!=UID||!alock("cc"+id,4000))return;const r=await call("cd",{a:"cancel",id});if(r.ok){if(CDM&&CDM.id==id)cdClose();say("Game cancelled. Your wager is back.")}else if(r.error&&!/gone/.test(r.error))say(r.error)};
+window.cdDoJoin=async function(){const d=CDL.find(x=>x.id==CDM.id);if(!d||d.st!="open"||!DB){say("That game is no longer open.");return}if(CDBUSY["j"+d.id])return;CDBUSY["j"+d.id]=1;setTimeout(()=>{delete CDBUSY["j"+d.id]},4000);const S3=cdSeats(d);if(S3.some(s=>s.u==UID)){say("You're already in this game.");return}if(S3.length>=cdNeed(d)){say("That game is full.");return}const jt=cdTotal(),g=CDS.g||0;if(CDS.c.length!=d.hc.length){say("Pick "+d.hc.length+" color"+(d.hc.length>1?"s":"")+".");return}if(!cdIn(d,jt)){say("Your wager must be within 5% of the host's.");return}{const lm=lkCheck(d.lk,g,CDS.p);if(lm){say(lm);lkWarn(lm);return}}if(!hasAll(CDS.p,g)){say("You no longer have enough of those gems or pets.");return}
+const em={};Object.keys(CDS.p).forEach(n=>{em[n]=find(n).e||"🐾"});const r=await call("cd",{a:"join",id:d.id,c:CDS.c,g,p:CDS.p,em,ha:avU()});if(!r.ok){say(r.error||"Could not join.");return}cdClose();hold(16000);setTimeout(()=>{apply(r)},16000)};
+window.cdBot=async function(id,auto){const d=CDL.find(x=>x.id==id);if(!d||d.st!="open"||(d.u!=UID&&!(auto&&OWN))||!DB||CDBUSY[id])return;CDBUSY[id]=1;setTimeout(()=>{delete CDBUSY[id]},4000);const r=await call("cd",{a:"bot",id});if(!r.ok&&!auto)say(r.error||"Could not add the bot.")};
+window.cdApply=function(){};window.botSettle=async function(){};
+/* ---- Giveaways ---- */
+window.gwHost=async function(){if(!DB||!UID){say("Log in with Roblox first.");return}const g=Math.floor(pv($("gwg").value)||0),pets=Object.entries(GWS).filter(([n,q])=>q>0);if(!(g>0)&&!pets.length){say("Put some gems or pets in first.");return}if(g>S.gems){say("You don't have that many gems.");return}for(const [n,q] of pets)if((S.inv[n]||0)<q){say("You don't have "+q+"x "+n+".");return}
+const num=id=>Math.max(0,Math.floor(pv($(id).value)||0)),mins=Math.max(1,Math.round((parseFloat($("gwdd").value)||0)*1440+(parseFloat($("gwdhr").value)||0)*60+(parseFloat($("gwdmn").value)||0)))||60,em={};pets.forEach(([n])=>{em[n]=(find(n)||{}).e||""});
+const r=await call("gw",{a:"start",g,pets:Object.fromEntries(pets),em,mins,req:{lv:num("gwlv"),wa:num("gwwa"),wh:$("gwwh").value,da:num("gwda"),dh:$("gwdh").value}});if(!r.ok){say(r.error||"Could not start it.");return}apply(r);GWS={};$("gwg").value="";gwPetOpts();GWF=false;gwView(false);say("Giveaway started. Your items are in the prize.")};
+window.gwEnter=async function(g){if(!DB||!UID){say("Log in first.");return}const d=GW.find(x=>x.id==g);if(!d||d.done||d.end<=Date.now()){say("That giveaway is over.");return}if(d.by==UID){say("You can't join your own giveaway.");return}const r=await call("gw",{a:"enter",id:g});if(!r.ok){say(r.error||"Could not enter, try again.");try{gwDraw()}catch(e){}return}say("You're in! Good luck.")};
+window.gwCancel=async function(g){const d=GW.find(x=>x.id==g);if(!OWN||!DB||!d||d.done)return;const r=await call("gw",{a:"cancel",id:g});say(r.ok?"Giveaway cancelled. The host gets their items back.":(r.error||"Could not cancel it."))};
+window.gwRes=function(){};
+setInterval(()=>{try{if(GW.some(d=>!d.done&&d.end<Date.now()-2000))call("gw",{a:"tick"})}catch(e){}},15000);
+window.gwSync=function(){const n=Date.now();window.GWN=GW.filter(d=>gwOk(d)&&!d.done&&d.end>n&&d.by!=UID&&!gwEn(d.id).some(e=>e.u==UID)).length;try{navDraw()}catch(e){}if(UID){S.applied=S.applied||{};GW.forEach(d=>{if(!gwOk(d)||!d.done)return;const fresh=Date.now()-(d.t2||d.end||0)<6e5;if(d.win==UID&&!d.canc&&!S.applied["gw:"+d.id]){S.applied["gw:"+d.id]=1;if(fresh)say("You won a giveaway by "+(d.hn||"a player")+"! You got "+gwPrize(d)+".")}else if(d.none&&d.by==UID&&!S.applied["gwr:"+d.id]){S.applied["gwr:"+d.id]=1;if(fresh)say((d.canc?"Your giveaway was cancelled, so you got ":"Nobody joined your giveaway, so you got ")+gwPrize(d)+" back.")}})}if(tb=="gw")gwDraw()};
+/* ---- Tips ---- */
+window.tipSync=function(){};
+window.tipSend=async function(uid,nm){if(STRM()){say("Tipping is turned off for streamer accounts.");return}if(!DB||!UID){say("Needs the live connection.");return}if(uid==UID){say("You can't tip yourself.");return}const g=Math.floor(pv($("tpg").value)||0),pn=$("tpp").value,q=Math.max(1,parseInt($("tpq").value)||1);if(!(g>0)&&!pn){say("Enter gems or pick a pet to tip.");return}const r=await call("tip",{to:uid,g,pn,q});if(!r.ok){say(r.error||"Tip failed.");return}apply(r);say("Tipped "+nm+(g>0?" "+fmt(g)+" gems":"")+(pn?" "+q+"x "+pn:"")+".");pcClose()};
+window.doTip=async function(t){const m=t.split(/\s+/),amt=pv(m[m.length-1]),nm=m.slice(1,-1).join(" ").toLowerCase(),n=$("cn");if(STRM()){n.textContent="Tipping is turned off for streamer accounts.";return}const to=PL.find(p=>(p.name||"").toLowerCase()==nm&&p.id!=UID);if(!nm||!(amt>0)){n.textContent="Use /tip name amount, like /tip Cool_Player 5m";return}if(!to){n.textContent="Couldn't find a player called that.";return}
+const r=await call("tip",{to:to.id,g:Math.floor(amt)});if(!r.ok){n.textContent=r.error||"Tip failed.";return}apply(r);try{await DB.collection("chat").doc(Date.now()+"s"+Math.random().toString(36).slice(2,5)).set({t:Date.now(),sys:1,txt:(S.name||"Player")+" tipped "+(to.rbx||to.name)+" "+fmt(amt)+" gems"})}catch(e){}n.textContent="Tipped "+(to.rbx||to.name)+" "+fmt(amt)+" gems."};
+/* ---- Daily packs, links, gifts, owner give ---- */
+window.drOpen=async function(i){var t=DRT[i];if(!t)return;if(DRDEMO){var da=drRoll(i);drShow(da,i,true);return}if(!((typeof RBX!=="undefined"&&RBX&&RBX.id)||(S.signed&&S.rbx))){say("Log in with Roblox to open daily packs.");return}if(lvl()<t[0]){say("You need level "+t[0]+" for this pack.");return}S.applied=S.applied||{};if(drRem(i)>0){say("Already opened. Come back in "+drFmt(drRem(i))+".");return}if(!alock("dr"+i,2500))return;
+const r=await call("daily",{i});if(!r.ok){say(r.error||"Could not open it.");if(r.left)S.applied["dr"+i]=drNow()-864e5+r.left;drDraw();return}S.applied["dr"+i]=drNow();hold(9000);drDraw();drShow(r.amt,i);setTimeout(()=>{apply(r)},9000)};
+async function drSync(){if(!UID||!window.__SB)return;const r=await call("dailyinfo",{});if(r&&r.ok&&r.t){S.applied=S.applied||{};Object.keys(r.t).forEach(k=>{S.applied["dr"+k]=drNow()-(r.now-r.t[k])});try{drDraw()}catch(e){}}}
+setInterval(()=>{try{drSync()}catch(e){}},300000);setTimeout(()=>{try{drSync()}catch(e){}},8000);
+window.claimLink=async function(){const h=/^#gift-([a-z0-9]+)$/.exec(location.hash);if(!h||!DB)return;const id=h[1],k="l:"+id;if(S.applied[k])return;S.applied[k]=1;const clr=()=>{try{location.hash=""}catch(e){}};const r=await call("link",{id});if(!r.ok){say(r.error||"That gift link doesn't work.");clr();return}apply(r);const g=r.got||{};say("You received "+[g.gems?fmt(g.gems)+" gems":"",g.qty?g.qty+"x "+g.pet:""].filter(Boolean).join(" and ")+"!");clr()};
+window.giftSync=function(docs){docs.forEach(d=>{const k="g:"+d.id;if(d.to!=UID||S.applied[k])return;S.applied[k]=1;if(Date.now()-(d.t||0)>6e5)return;const m=[];if(d.gems)m.push(fmt(d.gems)+" gems");const pn=d.pet?d.pet.n:d.pn;if(pn&&d.qty)m.push(d.qty+"x "+pn);say(String(d.id||"").startsWith("bot-")?"Deposit credited: "+m.join(" and ")+".":"You received "+m.join(" and ")+" from the owner.")})};
+window.giveG=async function(){const a=pv($("ag").value);if(a>0){const r=await call("admin",{gems:a});if(!r.ok){say(r.error||"Not allowed.");return}apply(r);$("ag").value="";try{drawPl()}catch(e){}say("Gave yourself "+fmt(a)+" gems.")}};
+window.giveP=async function(){const n=$("ap").value;if(!n){say("Add a pet in Pet values first.");return}const r=await call("admin",{pet:n,qty:1});if(!r.ok){say(r.error||"Not allowed.");return}apply(r);try{drawPl()}catch(e){}say("Gave yourself "+n+".")};
+})();
