@@ -748,7 +748,7 @@ async function init(){
  if(ok)try{DB.doc("players/"+UID).onSnapshot(d=>{try{if(!d||!d.exists||!RST)return;const x=d.data();if(!x||x.dev===DEV)return;if(busy||(typeof M!=="undefined"&&M&&M.on)||(typeof T!=="undefined"&&T&&T.on))return;if((+x.wt||0)<=(S.wt||0))return;S.wt=+x.wt;S.sv=+x.wt;S.dirty=0;S.gems=+x.gems||0;try{S.inv=JSON.parse(x.inv||"{}")}catch(e){}S.xp=+x.xp||0;try{const ap=JSON.parse(x.ap||"null");if(ap)Object.assign(S.applied,ap)}catch(e){}try{localStorage.setItem("pu2",JSON.stringify(S))}catch(e){}upd();redraw()}catch(e){}},()=>{})}catch(e){}}}catch(e){}}
  if(DB){try{
   DB.doc("pool/main").onSnapshot(s=>{window.__poolOk=1;if(poolFail||saving)return;if(s.exists){P=(s.data().pets||[]).filter(p=>p&&p.n);S.pool=P}else if(OWN){P=S.pool||[];if(P.length)savePool()}else P=BASE;redraw()},()=>{});
-  DB.collection("taken").onSnapshot(q=>{TK={};q.docs.forEach(d=>{const k=d.data().pid;TK[k]=(TK[k]||0)+1});redraw()},()=>{});
+  DB.collection("taken").onSnapshot(q=>{TK={};q.docs.forEach(d=>{if(String(d.id).indexOf("l:")===0)return;const k=d.data().pid;TK[k]=(TK[k]||0)+1});redraw()},()=>{});
   if(UID)DB.collection("takes").where("uid","==",UID).onSnapshot(q=>{let c=0;q.docs.forEach(d=>{if(S.applied[d.id])return;const x=d.data();S.applied[d.id]=1;c=1;if(x.rs)rsApply();if(x.pet)S.inv[x.pet]=Math.max((S.inv[x.pet]||0)-(+x.q||1),0);if(x.gems)S.gems=Math.max(S.gems-x.gems,0)});if(c)upd()},()=>{});
   bkInit();
   DB.doc("botstock/main").onSnapshot(x=>{BS=bsNorm(x.exists?x.data():{});if(OWN&&tb=="adm"&&ADT=="bot")drawBotK()},()=>{});DB.collection("approved").onSnapshot(q=>{AP=new Set(q.docs.map(d=>d.id));AN=new Map(q.docs.map(d=>[d.id,String(d.data().name||"").toLowerCase()]));drawRa();drawRbx()},()=>{});
