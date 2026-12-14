@@ -119,8 +119,9 @@ function search(){var q=(document.getElementById("plq").value||"").trim().toLowe
 if(/^[0-9a-f-]{20,}$/.test(q)){load(q);return}
 var p=null;try{p=PL.find(function(x){return String(x.rbx||x.name||"").toLowerCase()===q})||PL.find(function(x){return String(x.rbx||x.name||"").toLowerCase().indexOf(q)>=0})}catch(e){}
 if(!p){document.getElementById("plres").innerHTML='<div class="note">No player found with that name.</div>';return}load(p.id)}
-window.lgOpen=function(){var e=document.getElementById("lgui");if(!e)return;
+window.__plOpen=function(){var e=document.getElementById("lgui");if(!e)return;
 e.innerHTML='<h3>Pet ledger</h3><div class="note">Every change to a player\'s gems and pets, newest first. Search a name, or leave it blank for everyone. Red means removed, green means added.</div><div class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center"><input id="plq" placeholder="Player name" style="flex:1;min-width:160px"><button class="btn pri" id="plgo">Search</button><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="plon">Only pet gains</label></div><div id="plres"></div>';
 document.getElementById("plgo").onclick=search;document.getElementById("plq").onkeydown=function(ev){if(ev.key==="Enter")search()};
 document.getElementById("plon").onchange=function(){ONLY=this.checked;list()};ONLY=false;load("")};
 })();
+;(function(){function f(){window.lgOpen=window.__plOpen}f();window.addEventListener('load',function(){f();setTimeout(f,500);setTimeout(f,3000)})})();
