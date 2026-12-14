@@ -126,3 +126,33 @@ document.getElementById("plon").onchange=function(){ONLY=this.checked;list()};ON
 })();
 ;(function(){function f(){window.lgOpen=window.__plOpen}f();window.addEventListener('load',function(){f();setTimeout(f,500);setTimeout(f,3000)})})();
 ;(function(){var s=document.createElement("style");s.textContent="";document.head.appendChild(s)})();
+;(function(){
+var css=".drw{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}"
++".drh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--deep)}"
++".drh b{font-size:15px}.drh span{color:var(--mut);font-size:13px}"
++".drr{display:grid;grid-template-columns:52px 1fr minmax(120px,auto) 170px;gap:14px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);cursor:pointer}"
++".drr:last-child{border-bottom:0}.drr:hover{background:rgba(255,255,255,.03)}"
++".drr.lk{opacity:.5}"
++".drp{width:44px;height:44px;border-radius:8px;background:var(--deep);display:flex;align-items:center;justify-content:center;overflow:hidden}"
++".drp img{width:40px;height:40px;object-fit:contain}"
++".drn{font-weight:700;font-size:14px}.drs{color:var(--mut);font-size:12px;margin-top:2px}"
++".drg{font-weight:700;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}.drg small{display:block;color:var(--mut);font-weight:400;font-size:11px}"
++".drb{width:100%;padding:9px 0;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 13px inherit;font-family:inherit;cursor:default}"
++".drb.go{background:var(--acc);border-color:var(--acc);color:#fff;cursor:pointer}.drb.go:hover{filter:brightness(1.1)}"
++".drbar{height:3px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}.drbar i{display:block;height:100%;background:var(--acc)}"
++"@media(max-width:700px){.drr{grid-template-columns:44px 1fr 110px;gap:10px}.drg{display:none}}";
+function mk(){
+window.drDraw=function(){var e=$("drl");if(!e)return;var L=lvl(),n=0;
+var rows=DRT.map(function(t,i){var rm=DRDEMO?0:drRem(i),done=rm>0,ok=DRDEMO||L>=t[0],b,sub;
+if(done){b='<button class="drb" disabled>Back in '+drFmt(rm)+'</button><div class="drbar"><i style="width:'+Math.round((1-rm/864e5)*100)+'%"></i></div>';sub="Opened"}
+else if(!ok){b='<button class="drb" disabled>Reach level '+t[0]+'</button>';sub="Locked"}
+else{n++;b='<button class="drb go" onclick="event.stopPropagation();drOpen('+i+')">'+(DRDEMO?"Try (demo)":"Open")+'</button>';sub="Ready"}
+return '<div class="drr'+(ok?"":" lk")+'" onclick="drInfo('+i+')"><div class="drp">'+drPet(i,"")+'</div><div><div class="drn">Level '+t[0]+' - '+t[1]+'</div><div class="drs">'+sub+' · tap for odds</div></div><div class="drg">'+fmt(t[2])+' - '+fmt(t[3])+'<small>gems</small></div><div>'+b+'</div></div>'}).join("");
+e.style.cssText="";e.className="";
+e.innerHTML='<div class="drw"><div class="drh"><b>Packs</b><span>'+n+' of '+DRT.length+' ready · Your level '+L+'</span></div>'+rows+'</div>';
+var p=$("p-dr");if(p){var h=p.querySelector("h2");if(h&&h.textContent.indexOf("🎁")>=0)h.textContent="Daily Rewards";var nt=p.querySelector(".note");if(nt&&nt.id!=="drlv"&&nt.textContent.indexOf("Open a free pack")==0)nt.textContent="One free pack per level range every 24 hours. Each pack has its own timer, and higher levels pay more.";var lv=$("drlv");if(lv)lv.style.display="none"}
+}}
+var s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
+function f(){mk();try{if(typeof drDraw==="function"&&document.getElementById("drl"))window.drDraw()}catch(e){}}
+f();window.addEventListener("load",function(){f();setTimeout(f,600);setTimeout(f,3000)});
+})();
