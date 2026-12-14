@@ -125,4 +125,4 @@ document.getElementById("plgo").onclick=search;document.getElementById("plq").on
 document.getElementById("plon").onchange=function(){ONLY=this.checked;list()};ONLY=false;load("")};
 })();
 ;(function(){function f(){window.lgOpen=window.__plOpen}f();window.addEventListener('load',function(){f();setTimeout(f,500);setTimeout(f,3000)})})();
-;(function(){var s=document.createElement("style");s.textContent=".cdbt .cdsec:first-child{display:none!important}";document.head.appendChild(s)})();
+;(function(){var s=document.createElement("style");s.textContent="";document.head.appendChild(s)})();
