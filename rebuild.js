@@ -102,3 +102,25 @@ window.giveG=async function(){const a=pv($("ag").value);if(a>0){const r=await ca
 window.giveP=async function(){const n=$("ap").value;if(!n){say("Add a pet in Pet values first.");return}const r=await call("admin",{pet:n,qty:1});if(!r.ok){say(r.error||"Not allowed.");return}apply(r);try{drawPl()}catch(e){}say("Gave yourself "+n+".")};
 })();
 ;(function(){var t=window.tab;if(typeof t==="function")window.tab=function(k){if(k==="mines")k="home";var a=[].slice.call(arguments);a[0]=k;return t.apply(this,a)}})();
+;(function(){
+var ROWS=[],ONLY=false;
+function esc2(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function nm(u){try{var p=PL.find(function(x){return x.id==u});return p?(p.rbx||p.name||String(u).slice(0,8)):String(u).slice(0,8)}catch(e){return String(u).slice(0,8)}}
+function pj(s){try{return JSON.parse(s||"{}")||{}}catch(e){return{}}}
+function diff(r){var a=pj(r.oi),b=pj(r.ni),o=[],ks=Object.keys(a).concat(Object.keys(b));ks.filter(function(k,i){return ks.indexOf(k)===i}).forEach(function(k){var d=(b[k]||0)-(a[k]||0);if(d)o.push([k,d])});return o}
+function list(){var res=document.getElementById("plres");if(!res)return;var rows=ROWS.map(function(r){return{r:r,d:diff(r)}}).filter(function(x){return !ONLY||x.d.some(function(y){return y[1]>0})});
+if(!rows.length){res.innerHTML='<div class="note">Nothing to show. The ledger records changes from when it was turned on.</div>';return}
+res.innerHTML='<div style="overflow-x:auto"><table class="tbl" style="width:100%;font-size:12px"><thead><tr><th>Time</th><th>Player</th><th>Gems</th><th>Pets</th></tr></thead><tbody>'+rows.map(function(x){var r=x.r,g=(+r.ng||0)-(+r.og||0),gs=g?'<span style="color:'+(g>0?"#8bd48b":"#ff8a7a")+'">'+(g>0?"+":"-")+fmt(Math.abs(g))+'</span>':"";
+var ps=x.d.map(function(y){return '<span style="color:'+(y[1]>0?"#8bd48b":"#ff8a7a")+'">'+(y[1]>0?"+":"")+y[1]+" "+esc2(y[0])+'</span>'}).join(", ");
+return '<tr><td>'+new Date(+r.t).toLocaleString()+'</td><td>'+esc2(nm(r.uid))+'</td><td>'+gs+'</td><td>'+ps+'</td></tr>'}).join("")+'</tbody></table></div>'}
+function load(uid){var res=document.getElementById("plres");if(res)res.innerHTML='<div class="note">Loading...</div>';
+fetch(window.__SB.url+"/pledger"+(uid?"?u="+encodeURIComponent(uid):""),{headers:{Authorization:"Bearer "+localStorage.getItem("bu_tok")}}).then(function(r){return r.json()}).then(function(j){if(j.error){if(res)res.innerHTML='<div class="note">'+esc2(j.error)+'</div>';return}ROWS=j.rows||[];list()}).catch(function(){if(res)res.innerHTML='<div class="note">Could not load.</div>'})}
+function search(){var q=(document.getElementById("plq").value||"").trim().toLowerCase();if(!q){load("");return}
+if(/^[0-9a-f-]{20,}$/.test(q)){load(q);return}
+var p=null;try{p=PL.find(function(x){return String(x.rbx||x.name||"").toLowerCase()===q})||PL.find(function(x){return String(x.rbx||x.name||"").toLowerCase().indexOf(q)>=0})}catch(e){}
+if(!p){document.getElementById("plres").innerHTML='<div class="note">No player found with that name.</div>';return}load(p.id)}
+window.lgOpen=function(){var e=document.getElementById("lgui");if(!e)return;
+e.innerHTML='<h3>Pet ledger</h3><div class="note">Every change to a player\'s gems and pets, newest first. Search a name, or leave it blank for everyone. Red means removed, green means added.</div><div class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center"><input id="plq" placeholder="Player name" style="flex:1;min-width:160px"><button class="btn pri" id="plgo">Search</button><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="plon">Only pet gains</label></div><div id="plres"></div>';
+document.getElementById("plgo").onclick=search;document.getElementById("plq").onkeydown=function(ev){if(ev.key==="Enter")search()};
+document.getElementById("plon").onchange=function(){ONLY=this.checked;list()};ONLY=false;load("")};
+})();
