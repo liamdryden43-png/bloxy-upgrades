@@ -172,3 +172,37 @@ var el=document.getElementById("rcnt");if(!el){el=document.createElement("div");
 el.innerHTML='<div class="rch"><b>Recent games</b><span>Latest finished coin flips and color dice</span></div>'+(rows.length?rows.map(function(r){return '<div class="rcr"><span class="rcg">'+r.g+'</span><span class="rcw"><b>'+esc(r.w)+'</b> beat '+esc(r.l)+'</span><span class="rcv">'+fmt(r.v)+'</span><span class="rct">'+ago(r.t)+'</span></div>'}).join(""):'<div class="note" style="padding:12px 16px">No finished games yet.</div>')}
 setTimeout(function(){draw().catch(function(){})},4000);setInterval(function(){draw().catch(function(){})},10000);
 })();
+;(function(){var s=document.createElement("style");s.textContent=`
+.lc{background:var(--panel)!important;border-left:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
+.lch{padding:12px 14px!important;border-bottom:1px solid var(--line)!important;background:var(--deep)!important}
+.lch>span:not(.lco):not([style]){display:none!important}
+.lch b{font-size:14px!important;font-weight:700!important}
+.lca{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:9px 14px!important}
+.lca>span{display:none!important}
+.lca small{color:var(--mut)!important;text-transform:uppercase;letter-spacing:.08em;font-size:10px!important}
+.lca b{font-weight:500!important;font-size:13px!important}
+.lcm1{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:5px 14px!important;margin:0!important}
+.lcm1:hover{background:rgba(255,255,255,.03)!important}
+.lcbd{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.lcl{border-radius:3px!important;font-size:10px!important;padding:0 5px!important;min-width:0!important;height:15px!important;line-height:15px!important}
+.pcl{font-weight:600!important;font-size:13px!important}
+.lct{color:var(--mut)!important;font-size:11px!important;margin-left:auto}
+.lctx{color:var(--text)!important;font-size:13px!important;line-height:1.35!important;margin-top:1px}
+.lcq{background:transparent!important;border:0!important;border-left:2px solid var(--line)!important;border-radius:0!important;padding:1px 8px!important;margin:3px 0!important}
+.lcq b{color:var(--mut)!important;font-weight:600!important;font-size:11px!important}
+.lcq span{color:var(--mut)!important;font-size:11px!important}
+.lcin,.lcf input{background:var(--deep)!important;border:1px solid var(--line)!important;border-radius:6px!important;box-shadow:none!important}
+.lcs{background:var(--acc)!important;border-radius:6px!important;box-shadow:none!important}
+header{background:var(--deep)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+header .logo{filter:none!important}
+header .hsea,header #stm .btn,header #rbxl,header #ring,header #sig,header .wbx{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important;text-shadow:none!important}
+header #stm .btn,header .hsea{font-weight:600!important;font-size:13px!important;color:var(--text)!important}
+header .hsea:hover,header #stm .btn:hover{border-color:var(--acc)!important}
+header .btn.pri,header #sig .btn,header button.pri{background:var(--acc)!important;border-color:var(--acc)!important;box-shadow:none!important;border-radius:8px!important}
+#nav{background:var(--deep)!important;border-right:1px solid var(--line)!important;box-shadow:none!important}
+#nav .nvh{color:var(--mut)!important;letter-spacing:.12em!important;font-size:10px!important;font-weight:700!important}
+#nav .nvb{background:transparent!important;border:0!important;border-radius:6px!important;box-shadow:none!important;color:var(--mut)!important;font-weight:600!important}
+#nav .nvb:hover{background:rgba(255,255,255,.05)!important;color:var(--text)!important}
+#nav .nvb.on{background:var(--panel)!important;color:var(--text)!important;box-shadow:inset 3px 0 0 var(--acc)!important}
+#nav .nvb svg{opacity:.85}
+`;document.head.appendChild(s)})();
