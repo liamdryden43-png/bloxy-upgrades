@@ -27,7 +27,7 @@ $("ptr").style.transitionDuration=fast?"1s":"";rot+=360*(fast?2:5)+((ang)-(rot%3
 await sleep(fast?1150:3300);played++;
 if(win){wins++;for(const p of t){S.cu=S.cu||{};S.cu[p.n]={n:p.n,e:p.e||"",v:p.v||0,img:p.img&&p.img.length<4000?p.img:""};tgts.delete(p.id)}
 R.textContent=(fast?`Play ${played}/${N}: `:"")+"You won "+t.map(nm).concat(res.wg?[fmt(res.wg)+" gems"]:[]).join(", ")+"!";R.className="res w"}
-else{R.textContent=(fast?`Play ${played}/${N}: `:"")+"Not this time. Rolled "+res.r.toFixed(2)+". You lost your stake.";R.className="res l"}
+else{R.textContent=(fast?`Play ${played}/${N}: `:"")+"Not this time. You lost your stake.";R.className="res l"}
 apply(res);redraw()}
 if(played>1||(played&&played<N)){R.textContent=`Played ${played}: ${wins} win${wins==1?"":"s"}, ${played-wins} loss${played-wins==1?"":"es"}.`+(played<N?" Stopped early.":"");R.className="res"}
 $("ptr").style.transitionDuration="";window.RF=null;selPets.clear();$("gin").value="";$("gt").value="";busy=false;redraw()};
