@@ -101,3 +101,4 @@ window.giftSync=function(docs){docs.forEach(d=>{const k="g:"+d.id;if(d.to!=UID||
 window.giveG=async function(){const a=pv($("ag").value);if(a>0){const r=await call("admin",{gems:a});if(!r.ok){say(r.error||"Not allowed.");return}apply(r);$("ag").value="";try{drawPl()}catch(e){}say("Gave yourself "+fmt(a)+" gems.")}};
 window.giveP=async function(){const n=$("ap").value;if(!n){say("Add a pet in Pet values first.");return}const r=await call("admin",{pet:n,qty:1});if(!r.ok){say(r.error||"Not allowed.");return}apply(r);try{drawPl()}catch(e){}say("Gave yourself "+n+".")};
 })();
+;(function(){var t=window.tab;if(typeof t==="function")window.tab=function(k){if(k==="mines")k="home";var a=[].slice.call(arguments);a[0]=k;return t.apply(this,a)}})();
