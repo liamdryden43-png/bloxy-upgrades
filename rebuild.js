@@ -1,3 +1,4 @@
+(function(){if(window.__LKA)return;window.__LKA=1;setInterval(()=>{const t=document.getElementById("admtabs");if(t&&!document.getElementById("lkadm")&&document.getElementById("lkb")){const b=document.createElement("button");b.id="lkadm";b.className="btn";b.textContent="Locks";b.onclick=()=>document.getElementById("lkb").click();t.appendChild(b)}},1000)})();
 (function(){if(window.__LKC)return;window.__LKC=1;
 const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const call=async(n,a)=>{const r=await window.__sb.rpc(n,a);if(r.error||!r.data||!r.data.ok)throw new Error("e");return r.data};
