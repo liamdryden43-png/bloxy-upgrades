@@ -55,7 +55,7 @@ const PROT=["gems","inv","xp","st","hs","tp"];
 let installed=false;
 function install(){if(installed)return;if(typeof DB==="undefined"||!DB||typeof UID==="undefined"||!UID)return;installed=true;
 try{const od=DB.doc;DB.doc=function(path){const r=od.apply(DB,arguments);try{if(path==="players/"+UID){const fix=d=>{if(d&&typeof d==="object"){const bad=PROT.filter(k=>d[k]!==undefined);if(bad.length&&typeof d.gems==="number"&&d.gems>(S.gems||0)*1.02+5000)call("flag",{f:bad});const o=Object.assign({},d);PROT.forEach(k=>delete o[k]);return o}return d};const os=r.set,ou=r.update;if(os)r.set=function(d){return os.call(r,fix(d))};if(ou)r.update=function(d){return ou.call(r,fix(d))}}}catch(e){}return r}}catch(e){}
-let UNS=null;window.__rbsub=function(){try{if(typeof UNS==="function")UNS()}catch(e){}try{UNS=DB.doc("players/"+UID).onSnapshot(d=>{try{if(!d||!d.exists)return;const x=d.data();if(!x)return;if(inGame()){PEND=x;return}applyDoc(x)}catch(e){}},()=>{})}catch(e){}};window.__rbsub();
+let UNS=null;window.__rbsub=function(){try{if(typeof UNS==="function")UNS()}catch(e){}try{UNS=DB.doc("players/"+UID).onSnapshot(d=>{try{if(!d||!d.exists)return;const x=d.data();if(!x)return;if(inGame()){PEND=x;return}{const kk=JSON.stringify(x);if(kk===window.__lastk)return;window.__lastk=kk}applyDoc(x)}catch(e){}},()=>{})}catch(e){}};window.__rbsub();
 }
 setInterval(install,500);
 /* ---- Upgrader ---- */
