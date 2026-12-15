@@ -14,6 +14,7 @@ s.querySelectorAll("button").forEach(function(b){var t=b.textContent.trim();if(R
 ["ln","lv","lm","uvb","pfn","pfl","gbn"].forEach(function(i){var e=document.getElementById(i);if(!e)return;hide(e);if(e.parentElement&&e.parentElement.classList.contains("row")&&e.parentElement.id!=="")hide(e.parentElement)});
 var ln=document.getElementById("ln");if(ln&&ln.parentElement)hide(ln.parentElement);
 s.querySelectorAll("h3").forEach(function(h){if(/Add pets one at a time|Add a pet picture/i.test(h.textContent))hide(h)});
+s.querySelectorAll("div").forEach(function(d){if(d.children.length===0&&/Drop the pet picture here|click here and paste it/i.test(d.textContent))hide(d)});
 s.querySelectorAll("input[type=file]").forEach(function(i){hide(i);i.disabled=true});
 s.querySelectorAll("input").forEach(function(i){if(i.id&&/^lv/.test(i.id)){i.readOnly=true}})
 }catch(e){}}
