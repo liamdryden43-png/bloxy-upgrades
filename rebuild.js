@@ -1,3 +1,18 @@
+(function(){if(window.__LKC)return;window.__LKC=1;
+const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const call=async(n,a)=>{const r=await window.__sb.rpc(n,a);if(r.error||!r.data||!r.data.ok)throw new Error("e");return r.data};
+let me=null,mt=0,lots=null,lt=0;
+async function getMe(){if(me&&Date.now()-mt<10000)return me;try{const d=await call("lk_me",{});let li={};try{li=JSON.parse(d.li||"{}")||{}}catch(e){}me={on:!!d.on,lg:+d.lg||0,li};mt=Date.now()}catch(e){}return me}
+async function getLots(){if(lots&&Date.now()-lt<15000)return lots;try{const d=await call("lot_bots",{});lots=d.rows||[];lt=Date.now()}catch(e){}return lots||[]}
+async function pass(){
+const m=await getMe();const g=document.getElementById("wgr");
+if(g&&m&&m.on){const np=Object.values(m.li).reduce((a,b)=>a+(+b||0),0);if((m.lg>0||np>0)&&!document.getElementById("lkban")){const d=document.createElement("div");d.id="lkban";d.style.cssText="margin:6px 0;padding:8px 10px;border-radius:10px;background:#7c2d12;color:#fff;font-size:12px";d.textContent="Locked: "+Number(m.lg).toLocaleString()+" gems and "+np+" pets are locked and cannot be played or withdrawn. Open a ticket in our Discord and staff will check them.";g.parentNode.insertBefore(d,g)}
+g.querySelectorAll("[data-k]").forEach(c=>{if(c.querySelector(".lkb"))return;const n=String(c.dataset.k).split("#")[0];const q=m.li[n];if(q){const s=document.createElement("span");s.className="lkb";s.textContent="Locked "+q;s.style.cssText="position:absolute;top:2px;left:2px;background:rgba(0,0,0,.75);color:#fff;font-size:10px;padding:1px 5px;border-radius:6px;z-index:2";if(getComputedStyle(c).position==="static")c.style.position="relative";c.appendChild(s)}})}
+const bx=document.querySelector("#bkm .bx");
+if(bx&&typeof BK!=="undefined"&&BK.t==="wd"&&BK.sum&&!bx.querySelector("#lkbots")){const it=BK.items||{};const names=Array.isArray(it)?it.map(x=>x.n):Object.keys(it);if(names.length){const rows=await getLots();if(!bx.querySelector("#lkbots")){const d=document.createElement("div");d.id="lkbots";d.style.cssText="margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px";d.innerHTML="<b>Where your pets are</b>"+names.map(n=>{const r=rows.filter(x=>x.pet===n);return "<div style='margin-top:4px'>"+E(n)+": "+(r.length?r.map(x=>E(x.bot)+" (x"+x.q+", ID "+E(x.ids)+")").join(", "):"bot not recorded yet")+"</div>"}).join("");const bt=bx.querySelector(".btn.pri");if(bt&&bt.parentNode&&bt.parentNode.parentNode===bx)bx.insertBefore(d,bt.parentNode);else bx.appendChild(d)}}}
+}
+setInterval(()=>{pass().catch(()=>{})},900);
+})();
 (function(){if(window.__LKUI)return;window.__LKUI=1;
 const F=n=>{try{return typeof fmt==="function"?fmt(n):Number(n).toLocaleString()}catch(e){return String(n)}};
 const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
