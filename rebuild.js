@@ -1,3 +1,14 @@
+(function(){if(window.__LKS2)return;window.__LKS2=1;
+var st=document.createElement("style");
+st.textContent=["#admtabs{position:sticky;top:62px;z-index:6;background:rgba(22,7,9,.94);backdrop-filter:blur(8px);padding:8px 6px;margin:0 -6px 10px;border-radius:12px}",
+"#admtabs button{transition:background .15s,transform .15s}","#admtabs button:hover{transform:translateY(-1px)}",
+"#p-adm .row:hover{background:rgba(255,255,255,.035)}",
+"#p-adm button.__dng{background:transparent!important;border:1px solid rgba(255,100,100,.32)!important;color:#ff9a9a!important;box-shadow:none!important;opacity:.8}",
+"#p-adm button.__dng:hover{opacity:1;background:rgba(255,70,70,.16)!important}"].join("\n");
+document.head.appendChild(st);
+var RE=/^(Remove everything|Reset stats|Reset tax to 0|Clear the upgrader pool|Ban|Wipe.*|Delete.*)$/i;
+function sw(){try{var s=document.getElementById("p-adm");if(!s)return;s.querySelectorAll("button").forEach(function(b){if(!b.classList.contains("__dng")&&RE.test(b.textContent.trim()))b.classList.add("__dng")})}catch(e){}}
+setInterval(sw,800);sw();})();
 (function(){if(window.__LKP)return;window.__LKP=1;
 function msg(){try{say("The pet list is locked.")}catch(e){}}
 ["addL","loadPS99","bulkPh","ph"].forEach(function(n){window[n]=function(){msg()}});
