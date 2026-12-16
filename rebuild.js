@@ -1,3 +1,4 @@
+/*__MOB*/(function(){if(window.__MOB)return;window.__MOB=1;var s=document.createElement("style");s.textContent="@media(max-width:560px){#stm .btn{max-width:44px;overflow:hidden;white-space:nowrap;padding-left:10px!important;padding-right:10px!important}}@media(max-width:350px){header{padding-left:8px!important;padding-right:8px!important}header .logo{font-size:17px!important}}";document.head.appendChild(s)})();
 /*__GLG*/(function(){if(window.__GLG)return;window.__GLG=1;
 var GID=484255215,LINK="https://www.roblox.com/communities/"+GID,tm=null,ch=null,end=0,busy=false;
 function $(i){return document.getElementById(i)}
