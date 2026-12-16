@@ -18,7 +18,7 @@ $("glgp").onclick=function(){var b=$("glgp");function ok(){b.textContent="Copied
 async function poll(){if(busy||!ch)return;if(Date.now()>end){stop();er("Time ran out. Start again.");$("glg2").style.display="none";$("glg1").style.display="";return}
  $("glgt").textContent=(function(s){s=Math.max(0,Math.round(s/1000));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)})(end-Date.now());
  if(poll.n++%3)return;busy=true;var r=await api({action:"gcheck",token:ch.token});busy=false;if(!ch)return;
- if(r.error){stop();er(r.error);$("glg2").style.display="none";$("glg1").style.display="";return}
+ if(r.error){if(/Expired/.test(r.error)){stop();er(r.error);$("glg2").style.display="none";$("glg1").style.display="";return}er("Checking is not working yet, but you can still send the request.");return}er("");
  if(r.token_hash){stop();$("glgw").textContent="Logging you in...";var v=await window.__sb.auth.verifyOtp({token_hash:r.token_hash,type:"magiclink"});if(v.error){er("Sign-in failed. Try again.");return}location.reload()}}
 poll.n=0;
 $("glgc").onclick=async function(){er();var u=$("glgu").value.trim();if(!/^[A-Za-z0-9_]{3,20}$/.test(u)){er("Enter a valid Roblox username.");return}
