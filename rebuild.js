@@ -14,7 +14,7 @@ function decor(){var m=document.getElementById("bkm");if(!m||m.classList.contain
  hd.insertAdjacentHTML("afterend",h);
  bx.querySelectorAll("button").forEach(function(b){if(/Withdraw - send request/i.test(b.textContent)){b.textContent="I'M WITHDRAWING - SEND REQUEST";b.classList.add("bkx-go")}});
  bx.querySelectorAll(".rqr .chip.pe").forEach(function(c){c.textContent="Waiting for the bot..."})}
-var tries=0;(function wrap(){if(typeof window.bkDraw==="function"&&!window.bkDraw.__x){var o=window.bkDraw;var n=function(){var r=o.apply(this,arguments);try{decor()}catch(e){}return r};n.__x=1;window.bkDraw=n;return}if(tries++<40)setTimeout(wrap,500)})();
+var tries=0;(function wrap(){if(typeof window.bkDraw==="function"&&!window.bkDraw.__x){var o=window.bkDraw;var n=function(){var sg="";try{sg=JSON.stringify([BK.t,BK.k,BK.items,BK.err,BK.done,(BK.all||[]).map(function(q){return q.id+":"+q.st}),S.gems,S.inv])}catch(e){}var bm=document.getElementById("bkm");if(sg&&window.__bksg===sg&&bm&&bm.children.length&&!bm.classList.contains("hide"))return;window.__bksg=sg;var r=o.apply(this,arguments);try{decor()}catch(e){}return r};n.__x=1;window.bkDraw=n;return}if(tries++<40)setTimeout(wrap,500)})();
 })();
 
 /*__MOB*/(function(){if(window.__MOB)return;window.__MOB=1;var s=document.createElement("style");s.textContent="@media(max-width:560px){#stm .btn{max-width:44px;overflow:hidden;white-space:nowrap;padding-left:10px!important;padding-right:10px!important}}@media(max-width:350px){header{padding-left:8px!important;padding-right:8px!important}header .logo{font-size:17px!important}}";document.head.appendChild(s)})();
