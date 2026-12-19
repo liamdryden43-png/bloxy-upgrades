@@ -1,3 +1,4 @@
+(function(){if(window.__RGL)return;window.__RGL=1;setInterval(function(){try{if(typeof window.roll==="function"&&!window.roll.__rg){var o=window.roll,n=function(){try{var c=chance();if(c>0&&(c<12||c>70)){say("Odds must be between 12% and 70%.");return}}catch(e){}return o.apply(this,arguments)};n.__rg=1;window.roll=n}}catch(e){}},500)})();
 (function(){if(window.__SPL)return;window.__SPL=1;
 var U={"":1,K:1e3,M:1e6,B:1e9,T:1e12,Q:1e15};
 function fm(n){var s=["","K","M","B","T","Q"],i=0;while(n>=1000&&i<5){n/=1000;i++}return i?n.toFixed(2)+s[i]:String(Math.round(n))}
