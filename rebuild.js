@@ -1,3 +1,4 @@
+(function(){if(window.__MBR)return;window.__MBR=1;var s=document.createElement("style");s.textContent="@media(max-width:700px){#rcnt .rcr{grid-template-columns:64px minmax(0,1fr) 84px!important}#rcnt .rcr>span:nth-child(3),#rcnt .rcr>span:nth-child(5){display:none!important}#rcnt>.rcr:nth-child(2){display:none!important}#gls div[style*='grid-template-columns']{grid-template-columns:1fr!important;gap:6px!important}}";document.head.appendChild(s)})();
 (function(){if(window.__GLS)return;window.__GLS=1;var API="https://bloxy-api.liamdryden43.workers.dev",H=null,of=window.fetch,busy=0,ok=0;
 window.fetch=function(u,o){try{if(!H&&o&&o.headers&&String(u).indexOf("bloxy-api")>=0)H=o.headers}catch(x){}return of.apply(this,arguments)};
 function ee(n,b){if(!H)return Promise.reject(new Error("wait"));var hh=new Headers(H);hh.set("content-type","application/json");return of(API+"/e/"+n,{method:"POST",headers:hh,body:JSON.stringify(b||{})}).then(function(r){return r.json()})}
