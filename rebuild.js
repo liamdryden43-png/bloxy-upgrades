@@ -570,3 +570,20 @@ if(!document.querySelector('button.gc[onclick*="gwl"]')){var u=document.querySel
 if(!$('n-gwl')){var nu=$('n-up');if(nu){var nb=nu.cloneNode(true);nb.id='n-gwl';nb.setAttribute('onclick',"tab('gwl')");nb.classList.remove('on');var w=document.createTreeWalker(nb,NodeFilter.SHOW_TEXT),nd;while(nd=w.nextNode()){if(/Upgrader/i.test(nd.nodeValue))nd.nodeValue=nd.nodeValue.replace(/Upgrader/i,'Gem Wheel')}nu.parentNode.insertBefore(nb,nu.nextSibling)}}
 var sb=$('gwbal');if(sb&&!busy)showBal()}
 setInterval(build,700);build()})();
+
+;(function(){
+if(window.__BOT2)return;window.__BOT2=1;
+var B2='godpetsholder1',B1='cyberholder6';
+function tick(){try{
+var st=document.querySelector('.bk2st');
+if(st&&/Join the bot|Join a bot/.test(st.textContent)&&!document.getElementById('bot2')){
+var b=st.querySelector('b');if(b)b.textContent='Join a bot (either one)';
+var box=st.querySelector('div');
+var r=document.createElement('div');r.id='bot2';r.style.cssText='margin-top:8px';
+r.innerHTML='<span>Pet Simulator 99 \u00b7 '+B2+'</span><div><a class="btn" target="_blank" rel="noopener" href="https://www.roblox.com/search/users?keyword='+B2+'">Find</a><button class="btn" id="bot2cp">Copy name</button></div>';
+box.appendChild(r);
+var cp=document.getElementById('bot2cp');cp.onclick=function(){try{navigator.clipboard.writeText(B2);cp.textContent='Copied'}catch(e){}setTimeout(function(){cp.textContent='Copy name'},1500)}}
+var w=document.getElementById('bwt');var t='\ud83e\udd16 A bot trades you: '+B1+' or '+B2;
+if(w&&w.textContent!==t)w.textContent=t;
+}catch(e){}}
+setInterval(tick,600);tick()})();
