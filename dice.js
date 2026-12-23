@@ -128,4 +128,8 @@ function ready(){
   try{cdDraw()}catch(e){}
 }
 ready();
+
+try{var lk=document.createElement('style');lk.id='bzlk';lk.textContent='#gfc{display:none!important}#gfh{user-select:none!important;-webkit-user-select:none!important;pointer-events:none!important}';document.head.appendChild(lk);window.gfCopy=function(){};}catch(e){}
+function bzTag(root){try{var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,L=[];while(n=w.nextNode())L.push(n);L.forEach(function(t){var v=t.nodeValue;if(v&&v.indexOf('#')>-1&&/\S#[0-9A-Za-z]{1,6}\b/.test(v)){var r=v.replace(/(\S)#[0-9A-Za-z]{1,6}\b/g,'$1');if(r!==v)t.nodeValue=r}})}catch(e){}}
+setInterval(function(){['cdm','cdv','cdl','cdst'].forEach(function(i){var e=document.getElementById(i);if(e)bzTag(e)});window.gfCopy=function(){}},300);
 })();
