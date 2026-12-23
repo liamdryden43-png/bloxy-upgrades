@@ -113,4 +113,5 @@ function build(){
   w.querySelector('.bzp').onclick=function(){go('up')};
 }
 setInterval(build,800);build();
+var dj=D.createElement('script');dj.src='/dice.js?v=1';D.head.appendChild(dj);
 })();
