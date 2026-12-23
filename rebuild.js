@@ -272,7 +272,7 @@ for(let i=0;i<N;i++){const c=chance();if(!c)break;const t=tl(),tqm=new Map(tgts)
 if(s.g>S.gems||sp.some(([n,q])=>(S.inv[n]||0)<q)){R.textContent=played?`Stopped after ${played}: not enough left to stake.`:"You don't have enough for that stake.";break}
 const res=await call("up",{g:Math.floor(s.g),pets:Object.fromEntries(sp),gt:Math.floor(gv),tg:t.map(p=>[p.id,Math.max(1,Math.min(tqm.get(p.id)||1,rem(p)))]),off,exp:c});
 if(!res.ok){R.textContent=res.error||"Could not play, try again.";R.className="res l";break}
-const win=!!res.win,ang=res.r*3.6,fast=N>1;S.gems-=s.g;selPets.forEach((q,n)=>{S.inv[n]-=q});
+const win=!!res.win,ang=(function(r0){var a=r0*3.6,w=c*3.6;if(!(w>0&&w<360))return a;var d=(((a-off)%360)+360)%360,m=Math.min(10,(win?w:360-w)/4),lo=win?m:w+m,hi=win?w-m:360-m;if(d<lo)d=lo;else if(d>hi)d=hi;return off+d})(res.r),fast=N>1;S.gems-=s.g;selPets.forEach((q,n)=>{S.inv[n]-=q});
 $("ptr").style.transitionDuration=fast?"1s":"";rot+=360*(fast?2:5)+((ang)-(rot%360)+360)%360;$("ptr").style.transform=`rotate(${rot}deg)`;upd();$("go").disabled=true;
 await sleep(fast?1150:3300);played++;
 if(win){wins++;for(const p of t){S.cu=S.cu||{};S.cu[p.n]={n:p.n,e:p.e||"",v:p.v||0,img:p.img&&p.img.length<4000?p.img:""};tgts.delete(p.id)}
