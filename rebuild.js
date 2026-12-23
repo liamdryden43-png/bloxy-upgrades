@@ -194,7 +194,7 @@ document.addEventListener("click",function(e){var t=e.target;if(t&&t.tagName==="
 document.addEventListener("change",function(e){var t=e.target;if(t&&t.type==="file"&&(t.id==="lf"||t.id==="lbulk"||(t.closest&&t.closest("#p-lib")))){e.stopImmediatePropagation();t.value=""}},true);
 var RE=/^(Update all values|Add|Photo|Bulk upload photos|Reload PS99.*|Add picture.*|Add a picture.*|Upload.*|Save picture.*)$/i;
 function hide(el){if(el&&el.style.display!=="none")el.style.display="none"}
-function sweep(){try{var s=document.getElementById("p-lib");if(!s)return;
+function sweep(){try{var s=document.getElementById("p-lib");if(!s||!s.offsetParent)return;
 var h2=s.querySelector("h2");if(h2&&h2.textContent.indexOf("locked")<0)h2.textContent="Pet values (locked)";
 s.querySelectorAll("button").forEach(function(b){var t=b.textContent.trim();if(RE.test(t))hide(b)});
 ["ln","lv","lm","uvb","pfn","pfl","gbn"].forEach(function(i){var e=document.getElementById(i);if(!e)return;hide(e);if(e.parentElement&&e.parentElement.classList.contains("row")&&e.parentElement.id!=="")hide(e.parentElement)});
@@ -204,7 +204,7 @@ s.querySelectorAll("div").forEach(function(d){if(d.children.length===0&&/Drop th
 s.querySelectorAll("input[type=file]").forEach(function(i){hide(i);i.disabled=true});
 s.querySelectorAll("input").forEach(function(i){if(i.id&&/^lv/.test(i.id)){i.readOnly=true}})
 }catch(e){}}
-setInterval(sweep,2000);sweep();
+setInterval(sweep,700);sweep();
 })();
 (function(){if(window.__CLK)return;window.__CLK=1;let off=0;fetch("/",{method:"HEAD",cache:"no-store"}).then(r=>{const d=new Date(r.headers.get("date")).getTime();if(d)off=d-Date.now()}).catch(()=>{});const iv=setInterval(()=>{if(typeof DB==="undefined"||!DB||!DB.collection||DB.__ck)return;DB.__ck=1;clearInterval(iv);const oc=DB.collection.bind(DB);DB.collection=function(n){const c=oc(n);if(n!=="chat"||!c||!c.doc)return c;const od=c.doc.bind(c);c.doc=function(id){const r=od(id);if(r&&r.set){const os=r.set.bind(r);r.set=function(d){if(d&&typeof d.t==="number"&&Math.abs(off)>60000)d.t=Date.now()+off;return os.apply(null,[d].concat([].slice.call(arguments,1)))}}return r};return c}},200)})();
 (function(){if(window.__OGV)return;window.__OGV=1;const ref=async()=>{try{const r=await window.__sb.rpc("acct_me",{});const d=r&&r.data;if(d&&d.ok){S.gems=d.gems;S.inv=d.inv||{};S.dirty=1;try{upd()}catch(e){}try{drawPl()}catch(e){}}}catch(e){}};const go=async args=>{try{const r=await window.__sb.rpc("own_give",args);if(r.error||!r.data||!r.data.ok){say("Give failed");return false}await ref();return true}catch(e){say("Give failed");return false}};window.giveG=async function(){const a=pv(document.getElementById("ag").value);if(a>0&&await go({gems:a}))say("Gave yourself "+fmt(a)+" gems.")};window.giveP=async function(){const n=document.getElementById("ap").value;if(!n){say("Add a pet in Pet values first.");return}const o={};o[n]=1;if(await go({pets:o}))say("Gave yourself "+n)}})();
