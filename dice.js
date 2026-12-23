@@ -154,3 +154,12 @@ var oS=window.cfShow;window.cfShow=function(){var r=oS.apply(this,arguments);try
 try{cfDraw();cfShow()}catch(e){}
 }
 })();
+
+;(function(){
+if(window.__BZV)return;window.__BZV=1;
+var tries=0,M=null;
+var tm=setInterval(function(){var ok=false;try{ok=typeof LIB!=='undefined'&&typeof RAPV!=='undefined'&&typeof P!=='undefined'&&typeof find==='function'}catch(e){}if(ok){clearInterval(tm);go()}else if(++tries>240)clearInterval(tm)},300);
+function go(){fetch('/rap.json?v=1').then(function(r){return r.json()}).then(function(m){M=m;try{for(var k in M){if(M[k]>0)RAPV[k]=M[k]}}catch(e){}sweep(true);setInterval(function(){sweep(false)},4000)}).catch(function(){})}
+function fix(a){var c=0;try{a.forEach(function(p){if(p&&p.n){var v=M[p.n];if(v>0&&p.v!==v){p.v=v;c++}}})}catch(e){}return c}
+function sweep(first){if(!M)return;var c=0;try{c+=fix(LIB);c+=fix(P);c+=fix(Object.values(S.cu||{}))}catch(e){}if(c>0||first){try{if(typeof redraw==='function')redraw()}catch(e){}try{if(typeof drawLib==='function')drawLib()}catch(e){}}}
+})();
