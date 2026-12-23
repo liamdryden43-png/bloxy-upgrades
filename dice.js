@@ -19,9 +19,9 @@ var CSS=
 '.bzr .a.w{box-shadow:0 0 0 3px #ffd257}.bzr .a.l{opacity:.35}'+
 '.bzr .a.e{box-shadow:none;border:2px dashed #3a4c86;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:18px}'+
 '.bzr .a em{position:absolute;left:0;right:0;bottom:-7px;display:flex;justify-content:center;gap:2px}'+
-'.bzr .it{display:flex;gap:6px;align-items:center;min-width:0;overflow:hidden}'+
-'.bzr .it u{position:relative;width:44px;height:44px;flex:none;border-radius:10px;overflow:hidden;text-decoration:none;background:#0b1226;display:flex;align-items:center;justify-content:center}'+
-'.bzr .it u>div{zoom:.69}.bzr .it u i{position:absolute;inset:0;background:rgba(5,9,20,.62);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px}'+
+'.bzr .bzi{display:flex;gap:6px;align-items:center;min-width:0;overflow:hidden}'+
+'.bzr .bzi u{position:relative;width:44px;height:44px;flex:none;border-radius:10px;overflow:hidden;text-decoration:none;background:#0b1226;display:flex;align-items:center;justify-content:center}'+
+'.bzr .bzi u>div{zoom:.69}.bzr .bzi u i{position:absolute;inset:0;background:rgba(5,9,20,.62);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px}'+
 '.bzr .v{text-align:right}.bzr .v b{font:400 21px/1.2 '+F+'}.bzr small{display:block;color:#8fa5d6;font-size:11.5px;margin-top:3px}'+
 '.bzr .m{text-align:center}.bzr .m .q{display:flex;justify-content:center;gap:5px}'+
 '.bzr .b{display:flex;gap:8px;justify-content:flex-end}'+
@@ -55,7 +55,7 @@ var CSS=
 '.bzm .wg .t{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:600}'+
 '.bzm .wg p{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:14px}.bzm .wg p span{flex:1;min-width:0}.bzm .wg p>div{zoom:.55}'+
 '@media(max-width:1250px){.bzr{grid-template-columns:minmax(118px,max-content) minmax(0,1fr) 110px 150px 160px;gap:10px;padding:12px}}'+
-'@media(max-width:900px){.bzr{grid-template-columns:minmax(0,1fr) auto}.bzr .v{text-align:right}.bzr .it{order:3}.bzr .m{order:4}.bzr .b{order:5;grid-column:1/3}.bzr .v{order:2}.bzb2{flex:1}}'+
+'@media(max-width:900px){.bzr{grid-template-columns:minmax(0,1fr) auto}.bzr .v{text-align:right}.bzr .bzi{order:3}.bzr .m{order:4}.bzr .b{order:5;grid-column:1/3}.bzr .v{order:2}.bzb2{flex:1}}'+
 '@media(max-width:720px){.bzm{padding:11px!important}.bzm .st{grid-template-columns:1fr 1fr}.bzm .ar{grid-column:1/3;grid-row:1;min-height:210px}.bzm .bd{gap:9px}.bzm .c{min-width:56px}.bzm .c .bzf,.bzm .c .e{width:58px!important;height:58px!important}.bzm .hl{font-size:20px}.bzm .pc .sc{font-size:34px}}';
 var rp=null,tm={};
 function ready(){
@@ -80,7 +80,7 @@ function ready(){
     else if(roll){mid='<b style="color:#ffd257;font:400 16px '+F+'">Rolling...</b><small>'+cdML(d)+'</small>'}
     else if(done){var L=d.rounds[d.rounds.length-1],w=cdScore(d.rounds,S3.map(function(s){return s.c}),cdFT(d)).w.join(' - ');mid='<div class="q">'+L.map(function(c){return die(c,28)}).join('')+'</div><small>'+w+' &middot; '+cdML(d)+'</small>';sub='<span style="color:#46d58f">'+esc(cdWin(d))+' won</span>'}
     else{mid='<small>Cancelled</small>';b=''}
-    return '<div class="bzr'+(open?' op':'')+'"><div class="vs">'+ps.join('VS')+'</div><div class="it">'+it+'</div><div class="v"><b>'+fmt(cdPot(d))+'</b><small>'+(sub||'')+'</small></div><div class="m">'+mid+'</div><div class="b">'+b+'</div></div>';
+    return '<div class="bzr'+(open?' op':'')+'"><div class="vs">'+ps.join('VS')+'</div><div class="bzi">'+it+'</div><div class="v"><b>'+fmt(cdPot(d))+'</b><small>'+(sub||'')+'</small></div><div class="m">'+mid+'</div><div class="b">'+b+'</div></div>';
   }
   function render(d){
     var e=document.getElementById('cdv'),S3=cdSeats(d),N=cdNeed(d),T=S3.map(function(s){return s.c}),id=esc(String(d.id));
@@ -91,7 +91,7 @@ function ready(){
     var set=shown>0&&shown===rn,last=set?info[info.length-1]:null,hl,sub='',cl='';
     if(open){hl='Waiting for player';sub=S3.length+' of '+N+' joined'}
     else if(d.st==='cancel')hl='Cancelled';
-    else if(fin){hl=esc(cdWin(d))+' wins '+fmt(cdPot(d));cl=' w'}
+    else if(fin){hl=esc(cdWin(d))+' wins the game';cl=' w'}
     else if(last){hl=last.w<0?'Tie, rolling again':esc(S3[last.w].n||'?')+' wins round '+last.r;cl=last.w<0?'':' w'}
     else hl='Round '+rd;
     if(last&&!open)sub=last.c.join(' - ')+' matching dice';else if(!open&&done)sub='Rolling...';
@@ -123,6 +123,8 @@ function ready(){
     if(d&&d.st==='done'&&(d.rounds||[]).length)cdAnim(d)};
   window.cdClose=function(){rp=null;return oClose.apply(this,arguments)};
   window.__bzSkip=function(){CDST=null;CDA=false;window.cdRender()};
+  var oDraw=window.cdDraw;
+  window.cdDraw=function(){var r=oDraw.apply(this,arguments);var s=document.getElementById('cdst');if(s)[].forEach.call(s.children,function(p){var f=p.firstChild;if(f&&f.nodeType===3)f.nodeValue=''});return r};
   try{cdDraw()}catch(e){}
 }
 ready();
