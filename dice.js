@@ -157,11 +157,11 @@ try{cfDraw();cfShow()}catch(e){}
 
 ;(function(){
 if(window.__BZV)return;window.__BZV=1;
-var tries=0,M=null;
+var tries=0,M=null,PR=null;
 var tm=setInterval(function(){var ok=false;try{ok=typeof LIB!=='undefined'&&typeof RAPV!=='undefined'&&typeof P!=='undefined'&&typeof find==='function'}catch(e){}if(ok){clearInterval(tm);go()}else if(++tries>240)clearInterval(tm)},300);
-function go(){fetch('/rap.json?v=1').then(function(r){return r.json()}).then(function(m){M=m;try{for(var k in M){if(M[k]>0)RAPV[k]=M[k]}}catch(e){}sweep(true);setInterval(function(){sweep(false)},4000)}).catch(function(){})}
+function go(){fetch('/rap.json?v=1').then(function(r){return r.json()}).then(function(m){M=m;try{Object.keys(M).forEach(function(k){var v=M[k];if(!(v>0))return;var x=/^(Golden|Rainbow) Shiny (.+)$/.exec(k);if(x)M['Shiny '+x[1]+' '+x[2]]=v});PR={};Object.keys(M).forEach(function(k){if(M[k]>0)Object.defineProperty(PR,k,{value:{n:k,e:'\uD83D\uDC3E',v:M[k],img:''},writable:true,configurable:true,enumerable:false})})}catch(e){}try{for(var k in M){if(M[k]>0)RAPV[k]=M[k]}}catch(e){}sweep(true);setInterval(function(){sweep(false)},4000)}).catch(function(){})}
 function fix(a){var c=0;try{a.forEach(function(p){if(p&&p.n){var v=M[p.n];if(v>0&&p.v!==v){p.v=v;c++}}})}catch(e){}return c}
-function sweep(first){if(!M)return;var c=0;try{c+=fix(LIB);c+=fix(P);c+=fix(Object.values(S.cu||{}))}catch(e){}if(c>0)window.__bzvv=(window.__bzvv||0)+1;if(c>0||first){try{if(typeof redraw==='function')redraw()}catch(e){}try{if(typeof drawLib==='function')drawLib()}catch(e){}}}
+function sweep(first){if(!M)return;var c=0;try{if(PR&&typeof S!=='undefined'&&S){if(!S.cu)S.cu={};if(Object.getPrototypeOf(S.cu)!==PR){Object.setPrototypeOf(S.cu,PR);c++}}}catch(e){}try{c+=fix(LIB);c+=fix(P);c+=fix(Object.values(S.cu||{}))}catch(e){}if(c>0)window.__bzvv=(window.__bzvv||0)+1;if(c>0||first){try{if(typeof redraw==='function')redraw()}catch(e){}try{if(typeof drawLib==='function')drawLib()}catch(e){}}}
 })();
 
 ;(function(){
@@ -194,7 +194,7 @@ function go(){
    pT=new Map(tgts);return}
   var r=oP.apply(this,arguments);pB=poolBase();pE=document.getElementById('pool');pT=new Map(tgts);return r};
  function hid(name,sec){var o=window[name];window.__bzo[name]=o;window[name]=function(){if(!vis(sec)){pend[name]=1;return}delete pend[name];return o.apply(this,arguments)}}
- hid('drawVals','p-val');hid('drawAdm','p-adm');hid('drawPl','p-adm');(function(){var o=window.drawPl,t=null,last=0;window.drawPl=function(){if(!vis('p-adm')){pend.drawPl=1;return}var n=Date.now();if(n-last>2500){last=n;delete pend.drawPl;return o.apply(this,arguments)}pend.drawPl=1;if(!t)t=setTimeout(function(){t=null;if(vis('p-adm')){last=Date.now();delete pend.drawPl;try{o()}catch(e){}}},2600)}})();hid('drawPl','p-adm');(function(){var o=window.drawPl,t=null,last=0;window.drawPl=function(){if(!vis('p-adm')){pend.drawPl=1;return}var n=Date.now();if(n-last>2500){last=n;delete pend.drawPl;return o.apply(this,arguments)}pend.drawPl=1;if(!t)t=setTimeout(function(){t=null;if(vis('p-adm')){last=Date.now();delete pend.drawPl;try{o()}catch(e){}}},2600)}})();
+ hid('drawVals','p-val');hid('drawAdm','p-adm');hid('drawPl','p-adm');(function(){var o=window.drawPl,t=null,last=0;window.drawPl=function(){if(!vis('p-adm')){pend.drawPl=1;return}var n=Date.now();if(n-last>2500){last=n;delete pend.drawPl;return o.apply(this,arguments)}pend.drawPl=1;if(!t)t=setTimeout(function(){t=null;if(vis('p-adm')){last=Date.now();delete pend.drawPl;try{o()}catch(e){}}},2600)}})();
  var oT=window.tab;window.tab=function(){var r=oT.apply(this,arguments);setTimeout(function(){['drawVals','drawAdm','drawPl'].forEach(function(n){if(pend[n]){try{window[n]()}catch(e){}}})},60);return r};
  var oR=window.redraw,lastR=0,tmR=null;
  window.redraw=function(){var now=Date.now();if(now-lastR>700){lastR=now;return oR.apply(this,arguments)}if(!tmR){tmR=setTimeout(function(){tmR=null;lastR=Date.now();try{oR()}catch(e){}},700)}};
