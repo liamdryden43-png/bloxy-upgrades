@@ -161,7 +161,8 @@ var tries=0,M=null,PR=null;
 var tm=setInterval(function(){var ok=false;try{ok=typeof LIB!=='undefined'&&typeof RAPV!=='undefined'&&typeof P!=='undefined'&&typeof find==='function'}catch(e){}if(ok){clearInterval(tm);go()}else if(++tries>240)clearInterval(tm)},300);
 function go(){fetch('/rap.json?v=1').then(function(r){return r.json()}).then(function(m){M=m;try{Object.keys(M).forEach(function(k){var v=M[k];if(!(v>0))return;var x=/^(Golden|Rainbow) Shiny (.+)$/.exec(k);if(x)M['Shiny '+x[1]+' '+x[2]]=v});PR={};Object.keys(M).forEach(function(k){if(M[k]>0)Object.defineProperty(PR,k,{value:{n:k,e:'\uD83D\uDC3E',v:M[k],img:''},writable:true,configurable:true,enumerable:false})})}catch(e){}try{for(var k in M){if(M[k]>0)RAPV[k]=M[k]}}catch(e){}sweep(true);setInterval(function(){sweep(false)},4000)}).catch(function(){})}
 function fix(a){var c=0;try{a.forEach(function(p){if(p&&p.n){var v=M[p.n];if(v>0&&p.v!==v){p.v=v;c++}}})}catch(e){}return c}
-function sweep(first){if(!M)return;var c=0;try{if(PR&&typeof S!=='undefined'&&S){if(!S.cu)S.cu={};if(Object.getPrototypeOf(S.cu)!==PR){Object.setPrototypeOf(S.cu,PR);c++}}}catch(e){}try{c+=fix(LIB);c+=fix(P);c+=fix(Object.values(S.cu||{}))}catch(e){}if(c>0)window.__bzvv=(window.__bzvv||0)+1;if(c>0||first){try{if(typeof redraw==='function')redraw()}catch(e){}try{if(typeof drawLib==='function')drawLib()}catch(e){}}}
+function cu(){try{if(PR&&typeof S!=='undefined'&&S){if(!S.cu)S.cu={};if(Object.getPrototypeOf(S.cu)!==PR)Object.setPrototypeOf(S.cu,PR)}}catch(e){}}window.__bzcu=cu;
+function sweep(first){if(!M)return;var c=0;cu();try{if(typeof LD!=='undefined'&&LD)c+=fix(Object.values(LD))}catch(e){}try{c+=fix(LIB);c+=fix(P);c+=fix(Object.values(S.cu||{}))}catch(e){}if(c>0)window.__bzvv=(window.__bzvv||0)+1;if(c>0||first){try{if(typeof redraw==='function')redraw()}catch(e){}try{if(typeof drawLib==='function')drawLib()}catch(e){}}}
 })();
 
 ;(function(){
@@ -175,7 +176,7 @@ function go(){
  function invBase(){var a=[];try{for(var n in S.inv){var c=S.inv[n];if(c>0)a.push(n+':'+c)}return a.join('|')+'#'+window.__bzvv+'#'+LIB.length+'#'+pHash()}catch(e){return 'x'+Math.random()}}
  function poolBase(){try{var q=($('q')||{}).value||'';var p=P.map(function(x){return x.id+':'+x.v+':'+x.stock}).join(',');var lc=0;for(var k in LOST)lc+=LOST[k]||0;return q+'#'+HG+'#'+JSON.stringify(TK)+'#'+lc+'#'+Object.keys(LOST).length+'#'+window.__bzvv+'#'+p}catch(e){return 'x'+Math.random()}}
  var oI=window.drawInv;window.__bzo.drawInv=oI;var iB=null,iE=null,iS=new Map();
- window.drawInv=function(){var b=invBase(),e=document.getElementById('inv');
+ window.drawInv=function(){if(window.__bzcu)window.__bzcu();var b=invBase(),e=document.getElementById('inv');
   if(b===iB&&e&&e===iE&&e.childNodes.length){
    var names=new Set(),k;iS.forEach(function(v,k){names.add(k)});selPets.forEach(function(v,k){names.add(k)});
    var tiles=null;
