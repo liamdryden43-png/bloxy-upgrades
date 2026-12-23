@@ -211,3 +211,14 @@ function go(){
  window.redraw=function(){var now=Date.now();if(now-lastR>700){lastR=now;return oR.apply(this,arguments)}if(!tmR){tmR=setTimeout(function(){tmR=null;lastR=Date.now();try{oR()}catch(e){}},700)}};
 }
 })();
+;(function(){
+if(window.__BZT)return;window.__BZT=1;
+var n=0,tm=setInterval(function(){var ok=false;try{ok=typeof gfoot==='function'&&typeof txSync==='function'&&typeof TXD!=='undefined'&&typeof drawOv==='function'}catch(e){}if(ok){clearInterval(tm);go()}else if(++n>240)clearInterval(tm)},300);
+function fold(L){return L.map(function(d){return d.tot>0&&!d.__f?Object.assign({},d,{amt:(d.amt||0)+d.tot,__f:1}):d})}
+function show(){TXD=fold(TXD);var t=TXD.reduce(function(a,d){return a+(d.amt||0)},0),a=document.getElementById('atax');if(a)a.textContent=fmt(t)+' gems';try{if(tb==='adm'&&ADT==='ov')drawOv()}catch(e){}}
+function go(){
+ var oF=window.gfoot;window.gfoot=function(d,t){var h=oF.apply(this,arguments);if(h&&d&&typeof d.fee==='number')h=h.replace(/(#f5b82e">)[^<]*(<\/b>)/,function(m,a,b){return a+fmt(d.fee)+b});return h};
+ var oT=window.txSync;window.txSync=function(){var r=oT.apply(this,arguments);try{show()}catch(e){}return r};
+ try{show()}catch(e){}
+}
+})();
