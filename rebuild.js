@@ -620,3 +620,4 @@ box.appendChild(r);var cp=document.getElementById('bot2cp'),nm=B2;cp.onclick=fun
 var w=document.getElementById('bwt');if(w){var t='\ud83e\udd16 A bot trades you: '+b1()+(B2?' or '+B2:'');if(w.textContent!==t)w.textContent=t}
 }catch(e){}}
 setInterval(tick,600);tick()})();
+;(function(){if(window.__NOGH)return;window.__NOGH=1;setInterval(function(){try{var w=document.getElementById('wheel');if(w&&w.style.opacity==='.4'||w&&w.style.opacity==='0.4'){w.style.background='#1f2a48';w.style.opacity=''}}catch(e){}},250)})();
