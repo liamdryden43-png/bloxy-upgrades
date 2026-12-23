@@ -20,7 +20,7 @@ function theme(){
     css+='body.blu{--bg:#0b1226;--panel:#131d3d;--line:#28386b;--text:#eaf1ff;--mut:#9fb3dd;--acc:#2f7df6;--win:#46d58f;--lose:#ff6b6b;--deep:#080e1f;--amber:#6db2ff}'+
     'body.blu{background:radial-gradient(1100px 560px at 88% -8%,rgba(59,130,246,.22),transparent 60%),radial-gradient(900px 520px at -8% 108%,rgba(91,71,220,.2),transparent 60%),var(--bg) fixed}'+
     'body.blu .logo span{color:#5aa5ff;text-shadow:none}'+
-    '#aut{display:none!important}';
+    '#aut,.snm,#nav .nvsn{display:none!important}';
     var st=D.createElement('style');st.id='bluth';st.textContent=css;D.head.appendChild(st);
   }
   var c=D.body.classList;
