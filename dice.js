@@ -194,8 +194,8 @@ function go(){
    pT=new Map(tgts);return}
   var r=oP.apply(this,arguments);pB=poolBase();pE=document.getElementById('pool');pT=new Map(tgts);return r};
  function hid(name,sec){var o=window[name];window.__bzo[name]=o;window[name]=function(){if(!vis(sec)){pend[name]=1;return}delete pend[name];return o.apply(this,arguments)}}
- hid('drawVals','p-val');hid('drawAdm','p-adm');
- var oT=window.tab;window.tab=function(){var r=oT.apply(this,arguments);setTimeout(function(){['drawVals','drawAdm'].forEach(function(n){if(pend[n]){try{window[n]()}catch(e){}}})},60);return r};
+ hid('drawVals','p-val');hid('drawAdm','p-adm');hid('drawPl','p-adm');(function(){var o=window.drawPl,t=null,last=0;window.drawPl=function(){if(!vis('p-adm')){pend.drawPl=1;return}var n=Date.now();if(n-last>2500){last=n;delete pend.drawPl;return o.apply(this,arguments)}pend.drawPl=1;if(!t)t=setTimeout(function(){t=null;if(vis('p-adm')){last=Date.now();delete pend.drawPl;try{o()}catch(e){}}},2600)}})();
+ var oT=window.tab;window.tab=function(){var r=oT.apply(this,arguments);setTimeout(function(){['drawVals','drawAdm','drawPl'].forEach(function(n){if(pend[n]){try{window[n]()}catch(e){}}})},60);return r};
  var oR=window.redraw,lastR=0,tmR=null;
  window.redraw=function(){var now=Date.now();if(now-lastR>700){lastR=now;return oR.apply(this,arguments)}if(!tmR){tmR=setTimeout(function(){tmR=null;lastR=Date.now();try{oR()}catch(e){}},700)}};
 }
