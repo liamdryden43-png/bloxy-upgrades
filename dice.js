@@ -222,3 +222,12 @@ function go(){
  try{show()}catch(e){}
 }
 })();
+;(function(){
+if(window.__BZM)return;window.__BZM=1;
+function hook(){if(typeof window.sendC!=='function')return setTimeout(hook,500);var o=window.sendC;
+window.sendC=function(){var el=document.getElementById('ci'),v=el&&el.value.trim(),m=v&&/^\/(mute|unmute|ban|unban)(?:\s+@?(\S+))?(?:\s+(\d+))?\s*$/i.exec(v);
+if(!m||typeof OWN==='undefined'||!OWN)return o.apply(this,arguments);
+el.value='';var act=m[1].toLowerCase();if(!m[2]){say('Use /'+act+' name'+(act==='mute'?' minutes':''));return}
+fetch(window.__SB.url+'/mod',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(localStorage.getItem('bu_tok')||'')},body:JSON.stringify({act:act,name:m[2],mins:+m[3]||0})}).then(function(r){return r.json()}).then(function(j){say(j&&j.ok?({mute:'Muted ',unmute:'Unmuted ',ban:'Banned ',unban:'Unbanned '})[act]+j.name+(act==='mute'?' for '+j.mins+' min':''):(j&&j.error)||'Failed')}).catch(function(){say('Could not reach the server')})}}
+setTimeout(hook,1500);
+})();
