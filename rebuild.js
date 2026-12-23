@@ -597,18 +597,26 @@ var sb=$('gwbal');if(sb&&!busy)showBal()}
 setInterval(build,700);build()})();
 
 ;(function(){
-if(window.__BOT2)return;window.__BOT2=1;
-var B2='godpetsholder1',B1='cyberholder6';
-function tick(){try{
-var st=document.querySelector('.bk2st');
-if(st&&/Join the bot|Join a bot/.test(st.textContent)&&!document.getElementById('bot2')){
-var b=st.querySelector('b');if(b)b.textContent='Join a bot (either one)';
-var box=st.querySelector('div');
-var r=document.createElement('div');r.id='bot2';r.style.cssText='margin-top:8px';
-r.innerHTML='<span>Pet Simulator 99 \u00b7 '+B2+'</span><div><a class="btn" target="_blank" rel="noopener" href="https://www.roblox.com/search/users?keyword='+B2+'">Find</a><button class="btn" id="bot2cp">Copy name</button></div>';
-box.appendChild(r);
-var cp=document.getElementById('bot2cp');cp.onclick=function(){try{navigator.clipboard.writeText(B2);cp.textContent='Copied'}catch(e){}setTimeout(function(){cp.textContent='Copy name'},1500)}}
-var w=document.getElementById('bwt');var t='\ud83e\udd16 A bot trades you: '+B1+' or '+B2;
-if(w&&w.textContent!==t)w.textContent=t;
+if(window.__BOT3)return;window.__BOT3=1;
+var B2='',sub=0;
+function b1(){try{return (typeof BK!=='undefined'&&BK.bot)||'cyberholder6'}catch(e){return 'cyberholder6'}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function listen(){if(sub)return;try{if(typeof DB==='undefined')return;sub=1;DB.doc('bank/main').onSnapshot(function(x){B2=String((x.exists&&x.data().bot2)||'').trim()},function(){})}catch(e){sub=0}}
+function admin(){['dpui','wdui'].forEach(function(id){var e=document.getElementById(id);if(!e||!e.parentNode)return;
+var pv=e.previousElementSibling;if(pv&&pv.className==='bot2adm')return;
+var d=document.createElement('div');d.className='bot2adm';
+d.innerHTML='<h3 style="margin-top:12px">Second bot username (optional)</h3><div class="row"><input class="bot2in" value="'+esc(B2)+'" placeholder="Roblox username of your 2nd bot" autocomplete="off"><button class="btn pri" style="flex:0 0 80px">Save</button></div>';
+var inp=d.querySelector('input'),bt=d.querySelector('button');
+bt.onclick=async function(){var v=inp.value.trim();try{await bankPut(function(x){x.bot2=v});B2=v;document.querySelectorAll('.bot2in').forEach(function(i){i.value=v});bt.textContent='Saved'}catch(er){bt.textContent='Failed'}setTimeout(function(){bt.textContent='Save'},1500)};
+e.parentNode.insertBefore(d,e)})}
+function tick(){try{listen();admin();
+var st=document.querySelector('.bk2st'),old=document.getElementById('bot2');
+if(!B2){if(old)old.remove()}
+if(st&&B2&&/Join the bot|Join a bot/.test(st.textContent)){var b=st.querySelector('b');if(b)b.textContent='Join a bot (either one)';
+if(old&&old.dataset.n!==B2){old.remove();old=null}
+if(!old){var box=st.querySelector('div');var r=document.createElement('div');r.id='bot2';r.dataset.n=B2;r.style.cssText='margin-top:8px';
+r.innerHTML='<span>Pet Simulator 99 \u00b7 '+esc(B2)+'</span><div><a class="btn" target="_blank" rel="noopener" href="https://www.roblox.com/search/users?keyword='+encodeURIComponent(B2)+'">Find</a><button class="btn" id="bot2cp">Copy name</button></div>';
+box.appendChild(r);var cp=document.getElementById('bot2cp'),nm=B2;cp.onclick=function(){try{navigator.clipboard.writeText(nm);cp.textContent='Copied'}catch(e){}setTimeout(function(){cp.textContent='Copy name'},1500)}}}
+var w=document.getElementById('bwt');if(w){var t='\ud83e\udd16 A bot trades you: '+b1()+(B2?' or '+B2:'');if(w.textContent!==t)w.textContent=t}
 }catch(e){}}
 setInterval(tick,600);tick()})();
