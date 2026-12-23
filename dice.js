@@ -62,7 +62,7 @@ function ready(){
   if(typeof window.cdRow!=='function'||typeof window.cdRender!=='function'||typeof cdSeats==='undefined'||typeof CDL==='undefined')return setTimeout(ready,500);
   var st=document.createElement('style');st.id='bzdst';st.textContent=CSS;document.head.appendChild(st);
   var oRow=window.cdRow,oRen=window.cdRender,oClose=window.cdClose;
-  function pic(x){return PIC[x.n]?ic(Object.assign({},find(x.n),{img:PIC[x.n]}),64):tile(x.n)}
+  function pic(x){return (PIC[x.n]?ic(Object.assign({},find(x.n),{img:PIC[x.n]}),64):tile(x.n)).replace('object-fit:cover','object-fit:contain')}
   function row(d){
     var S3=cdSeats(d),N=cdNeed(d),open=d.st==='open',done=d.st==='done',mine=S3.some(function(s){return s.u===UID}),id=esc(String(d.id));
     var left=done?cdDur(d)+3500-(Date.now()-d.t):0,roll=done&&(left>0||(CDST&&CDST.id===d.id&&rp!==d.id));
